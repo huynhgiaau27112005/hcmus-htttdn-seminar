@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=1920">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#efefea; --ink:#1b1f2a; --mute:#5d6270; --blue:#0f62fe; --grey:#9aa0ab; }
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif}
+  .slide{position:relative;width:1920px;height:1080px;padding:96px 120px;box-sizing:border-box}
+  .sec{font-size:24px;font-weight:700;color:var(--blue)}
+  h1{font-weight:700;font-size:60px;line-height:1.15;letter-spacing:-1px;margin:18px 0 0;max-width:1500px}
+  .rows{position:absolute;left:120px;right:120px;top:400px;display:grid;gap:44px}
+  .row{display:grid;grid-template-columns:420px 1fr;align-items:center}
+  .n{font-weight:800;font-size:64px;line-height:1;letter-spacing:-1.5px}
+  .t{font-size:24px;color:var(--mute);margin-top:8px}
+  .icons{display:grid;grid-template-columns:repeat(26,44px);gap:6px 6px}
+  .icons svg{width:44px;height:48px}
+  .cut svg{fill:var(--grey)} .cut .n{color:var(--grey)}
+  .hire svg{fill:var(--blue)} .hire .n{color:var(--blue)}
+  .fc svg{fill:none;stroke:var(--blue);stroke-width:2}
+  .key{position:absolute;right:120px;bottom:72px;display:flex;align-items:center;gap:12px;font-size:22px;color:var(--mute)}
+  .key svg{width:28px;height:31px;fill:var(--ink)}
+</style></head>
+<body><section class="slide">
+  <svg width="0" height="0" style="position:absolute"><symbol id="p" viewBox="0 0 40 44"><circle cx="20" cy="7" r="6.5"/><path d="M9 16h22l-3 14h-3l-1 14h-8l-1-14h-3z"/></symbol>
+    <clipPath id="half"><rect x="0" y="0" width="20" height="44"/></clipPath></svg>
+  <div class="sec">Giải pháp 1: chuỗi cung ứng dịch vụ</div>
+  <h1>Giữ người gần khách hàng. Chuyển việc viết phần mềm sang nơi chi phí thấp.</h1>
+  <div class="rows">
+    <div class="row cut"><div><div class="n">14.500</div><div class="t">việc làm bị cắt (4/2005)</div></div><div class="icons" data-n="14.5"></div></div>
+    <div class="row hire"><div><div class="n">26.000</div><div class="t">lập trình viên ở Ấn Độ, Brazil, TQ</div></div><div class="icons" data-n="26"></div></div>
+    <div class="row fc"><div><div class="n">52.000+</div><div class="t">nhân sự tại Ấn Độ (dự báo)</div></div><div class="icons" data-n="52"></div></div>
+  </div>
+  <div class="key"><svg><use href="#p"/></svg>= 1.000 người</div>
+  <script>
+    document.querySelectorAll('.icons').forEach(el=>{
+      const n=parseFloat(el.dataset.n), full=Math.floor(n); let h='';
+      for(let i=0;i<full;i++) h+='<svg viewBox="0 0 40 44"><use href="#p"/></svg>';
+      if(n>full) h+='<svg viewBox="0 0 40 44"><use href="#p" clip-path="url(#half)"/></svg>';
+      el.innerHTML=h;
+    });
+  </script>
+</section></body></html>

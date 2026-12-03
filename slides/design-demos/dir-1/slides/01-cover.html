@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=1920">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#06112a; --ink:#eef2fa; --mute:#8d9bbd; --blue:#4589ff; --P:44px; --S:26px; }
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif}
+  .slide{position:relative;width:1920px;height:1080px}
+  /* stripe band: 8 stripes, the same period for letters and the lines that continue them */
+  .band{position:absolute;left:0;right:0;top:148px;height:calc(var(--P) * 8)}
+  .lines{position:absolute;inset:0;left:1080px;
+    background:repeating-linear-gradient(to bottom,rgba(69,137,255,.38) 0 var(--S),transparent var(--S) var(--P))}
+  .mark{position:absolute;left:104px;top:-74px;font-weight:700;font-size:500px;line-height:1;letter-spacing:-14px;
+    background:repeating-linear-gradient(to bottom,var(--ink) 0 var(--S),transparent var(--S) var(--P));
+    background-position:0 74px;-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{position:absolute;left:120px;top:640px;margin:0;font-weight:600;font-size:84px;line-height:1.08;letter-spacing:-1.5px;max-width:1150px}
+  .meta{position:absolute;left:120px;bottom:96px;display:flex;gap:72px;font-size:26px;color:var(--mute)}
+  .meta b{display:block;color:var(--ink);font-weight:600;font-size:26px;margin-bottom:6px}
+  .year{position:absolute;right:120px;bottom:84px;font-family:'IBM Plex Mono',monospace;font-size:150px;line-height:1;color:var(--blue);letter-spacing:-6px}
+</style></head>
+<body><section class="slide">
+  <div class="band"><div class="lines"></div><div class="mark">IBM</div></div>
+  <h1>Gã khổng lồ và bài toán<br>cạnh tranh toàn cầu</h1>
+  <div class="meta">
+    <div><b>Case study</b>Hệ thống thông tin doanh nghiệp</div>
+    <div><b>Seminar</b>12/2026</div>
+  </div>
+  <div class="year">2005</div>
+</section></body></html>

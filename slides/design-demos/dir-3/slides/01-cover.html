@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=1920">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#efefea; --ink:#1b1f2a; --mute:#5d6270; --blue:#0f62fe; }
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif}
+  .slide{position:relative;width:1920px;height:1080px}
+  .left{position:absolute;left:120px;top:120px;width:640px}
+  .co{font-weight:800;font-size:200px;line-height:.85;letter-spacing:-6px;color:var(--blue)}
+  h1{font-weight:700;font-size:64px;line-height:1.12;letter-spacing:-1px;margin:48px 0 0}
+  .meta{position:absolute;left:120px;bottom:100px;font-size:24px;line-height:1.5;color:var(--mute)}
+  .meta b{color:var(--ink);font-weight:600}
+  .crowd{position:absolute;right:120px;top:110px;display:grid;grid-template-columns:repeat(20,36px);gap:12px 10px}
+  .crowd svg{width:36px;height:40px;fill:var(--ink)}
+  .key{position:absolute;right:110px;bottom:100px;display:flex;align-items:center;gap:14px;font-size:24px;color:var(--mute)}
+  .key svg{width:30px;height:33px;fill:var(--ink)}
+</style></head>
+<body><section class="slide">
+  <svg width="0" height="0" style="position:absolute"><symbol id="p" viewBox="0 0 40 44"><circle cx="20" cy="7" r="6.5"/><path d="M9 16h22l-3 14h-3l-1 14h-8l-1-14h-3z"/></symbol></svg>
+  <div class="left">
+    <div class="co">IBM</div>
+    <h1>Gã khổng lồ và bài toán cạnh tranh toàn cầu</h1>
+  </div>
+  <div class="meta"><b>Case study năm 2005</b><br>Seminar Hệ thống thông tin doanh nghiệp, 12/2026</div>
+  <div class="crowd" id="crowd"></div>
+  <div class="key"><svg><use href="#p"/></svg>= 1.000 nhân viên. IBM năm 2005: 320.000 người</div>
+  <script>
+    const c=document.getElementById('crowd');
+    c.innerHTML=Array.from({length:320},()=>'<svg viewBox="0 0 40 44"><use href="#p"/></svg>').join('');
+  </script>
+</section></body></html>

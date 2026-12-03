@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM 2005: Gã khổng lồ và bài toán cạnh tranh toàn cầu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06112a; --ink:#eef2fa; --mute:#97a4c4; --blue:#4589ff; --blue-dim:rgba(69,137,255,.38); --grey:#56627f;
+    --sans:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+    --stage-bg:#020814; --slide-bg:var(--bg);
+    --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  /* === FIXED 16:9 STAGE: MANDATORY BASE STYLES === */
+  html, body { width:100%; height:100%; margin:0; overflow:hidden; background:var(--stage-bg,#000); }
+  .deck-viewport { position:fixed; inset:0; overflow:hidden; background:var(--stage-bg,#000); }
+  .deck-stage { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; transform-origin:0 0; background:var(--slide-bg,#fff); }
+  .slide { position:absolute; inset:0; width:1920px; height:1080px; overflow:hidden; display:block; visibility:hidden; opacity:0; pointer-events:none; background:var(--slide-bg,#fff); }
+  .slide.active, .slide.visible { visibility:visible; opacity:1; pointer-events:auto; z-index:1; }
+  img, video, canvas, svg { max-width:100%; max-height:100%; }
+  .deck-controls { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:1000; }
+  @media print {
+    html, body { width:1920px; height:auto; overflow:visible; background:#fff; }
+    .deck-viewport { position:static; overflow:visible; background:#fff; }
+    .deck-stage { position:static; width:auto; height:auto; transform:none !important; background:none; }
+    .slide { position:relative; display:block !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; width:1920px; height:1080px; break-after:page; page-break-after:always; }
+    .slide:last-child { break-after:auto; page-break-after:auto; }
+    .deck-controls { display:none !important; }
+    .reveal, .grow { opacity:1 !important; transform:none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.2s !important; }
+  }
+
+  /* === TYPE & SHARED === */
+  .slide{color:var(--ink);font-family:var(--sans)}
+  .sec{position:absolute;left:120px;top:92px;font-size:24px;font-weight:600;color:var(--blue)}
+  .h1{font-weight:600;font-size:92px;line-height:1.06;letter-spacing:-2px}
+  .h2{font-weight:600;font-size:68px;line-height:1.12;letter-spacing:-1px}
+  .body{font-size:30px;line-height:1.45;color:var(--mute)}
+  .mono{font-family:var(--mono);letter-spacing:-3px;line-height:1}
+  .blue{color:var(--blue)}
+  .stripes{background:repeating-linear-gradient(to bottom,var(--c,var(--ink)) 0 var(--s,26px),transparent var(--s,26px) var(--p,44px))}
+
+  /* === MOTION === */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .grow{transform:scaleX(0);transform-origin:left center;transition:transform 1.1s var(--ease)}
+  .slide.visible .reveal{opacity:1;transform:none}
+  .slide.visible .grow{transform:none}
+  .static *{transition:none !important}
+  .d1{transition-delay:.1s}.d2{transition-delay:.25s}.d3{transition-delay:.4s}.d4{transition-delay:.55s}.d5{transition-delay:.7s}.d6{transition-delay:.85s}.d7{transition-delay:1s}
+
+  /* === 01 COVER === */
+  .cover .band{position:absolute;left:0;right:0;top:148px;height:352px}
+  .cover .lines{position:absolute;inset:0;left:1080px;--c:var(--blue-dim)}
+  .cover .mark{position:absolute;left:104px;top:-74px;font-weight:700;font-size:500px;line-height:1;letter-spacing:-14px;
+    background:repeating-linear-gradient(to bottom,var(--ink) 0 26px,transparent 26px 44px);background-position:0 74px;
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .cover h1{position:absolute;left:120px;top:640px;font-weight:600;font-size:84px;line-height:1.08;letter-spacing:-1.5px}
+  .cover .meta{position:absolute;left:120px;bottom:96px;display:flex;gap:72px;font-size:26px;color:var(--mute)}
+  .cover .meta b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+  .cover .year{position:absolute;right:120px;bottom:84px;font-family:var(--mono);font-size:150px;line-height:1;color:var(--blue);letter-spacing:-6px}
+
+  /* === 02 HOOK === */
+  .hook .place{position:absolute;left:120px;top:150px;font-size:30px;color:var(--mute)}
+  .hook .q{position:absolute;left:120px;top:210px;font-weight:700;font-size:150px;line-height:1;letter-spacing:-4px}
+  .hook .lead{position:absolute;left:120px;top:440px;width:1300px;font-size:38px;line-height:1.4}
+  .hook .lead em{font-style:normal;color:var(--blue)}
+  .hook .asks{position:absolute;left:120px;right:120px;top:640px;display:grid;gap:30px}
+  .hook .ask{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:40px;font-size:36px}
+  .hook .ask .stripes{height:70px;--c:var(--blue-dim)}
+
+  /* === 03 COMPANY === */
+  .co .left{position:absolute;left:120px;top:190px;width:820px}
+  .co .tag{font-family:var(--mono);font-size:30px;color:var(--blue);margin-bottom:24px}
+  .co .stats{display:grid;gap:44px;margin-top:80px}
+  .co .stat .mono{font-size:84px}
+  .co .stat .cap{font-size:26px;color:var(--mute);margin-top:10px}
+  .co .rev{position:absolute;left:1020px;top:190px;width:520px;height:704px}
+  .co .rev .top{position:absolute;left:0;right:0;top:0;height:352px;--c:var(--blue)}
+  .co .rev .bot{position:absolute;left:0;right:0;top:352px;height:352px;--c:var(--grey)}
+  .co .lab{position:absolute;left:1580px;width:250px}
+  .co .lab .mono{font-size:76px}
+  .co .lab .cap{font-size:26px;color:var(--mute);margin-top:12px;line-height:1.35}
+  .co .foot{position:absolute;left:1020px;top:926px;font-size:24px;color:var(--mute)}
+
+  /* === 04 PINCER === */
+  .pin .h1{position:absolute;left:120px;top:150px}
+  .pin .force{position:absolute;left:120px;width:860px}
+  .pin .force b{display:block;font-size:44px;font-weight:600;margin-bottom:10px}
+  .pin .force span{font-size:28px;line-height:1.4;color:var(--mute)}
+  .pin svg.ln{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none}
+  .pin .ln path{fill:none;stroke:var(--blue);stroke-width:4;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.2s var(--ease)}
+  .pin.visible .ln path{stroke-dashoffset:0}
+  .pin .ln path:nth-child(2){transition-delay:.2s}.pin .ln path:nth-child(3){transition-delay:.4s}
+  .pin .target{position:absolute;left:1500px;top:560px;font-weight:700;font-size:200px;line-height:1;letter-spacing:-6px;
+    background:repeating-linear-gradient(to bottom,var(--ink) 0 14px,transparent 14px 24px);background-position:0 26px;
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* === 05 PROBLEM === */
+  .prob .h2{position:absolute;left:120px;top:150px;width:1560px}
+  .prob .half{position:absolute;top:500px;width:740px}
+  .prob .half .k{font-size:26px;color:var(--mute);margin-bottom:22px}
+  .prob .half .qq{font-size:60px;font-weight:600;line-height:1.15;letter-spacing:-1px}
+  .prob .half .to{font-size:26px;color:var(--blue);margin-top:36px;font-weight:600}
+  .prob .div{position:absolute;left:940px;top:500px;width:40px;height:284px;--c:var(--blue-dim);--s:16px;--p:28px}
+
+  /* === 06 GP1 === */
+  .gp1 .h2{position:absolute;left:120px;top:150px;width:1560px}
+  .gp1 .rows{position:absolute;left:120px;right:120px;top:430px;display:grid;gap:56px}
+  .gp1 .row{display:grid;grid-template-columns:600px 1fr;align-items:center}
+  .gp1 .num{font-size:92px}
+  .gp1 .cap{font-size:26px;color:var(--mute);margin-top:12px;white-space:nowrap}
+  .gp1 .bar{height:112px;--s:9px;--p:14px}
+  .gp1 .cut{--c:var(--grey)} .gp1 .cut .num{color:#b3bdd4}
+  .gp1 .hire{--c:var(--blue)} .gp1 .hire .num{color:var(--blue)}
+  .gp1 .fc{--c:var(--blue-dim)}
+  .gp1 .src{position:absolute;left:120px;bottom:60px;font-size:20px;color:var(--mute)}
+
+  /* === 07 RISK === */
+  .risk .h1{position:absolute;left:120px;top:150px}
+  .risk .spec{position:absolute;left:120px;top:400px;width:720px;height:440px}
+  .risk .st{position:absolute;left:0;right:0;height:34px;background:var(--ink)}
+  .risk .st.gone{background:none;outline:3px dashed var(--blue);outline-offset:-3px}
+  .risk .gone-lab{position:absolute;left:20px;top:3px;font-size:20px;line-height:28px;color:var(--blue);white-space:nowrap}
+  .risk .story{position:absolute;left:1000px;top:400px;width:800px;font-size:38px;line-height:1.45}
+  .risk .story .body{margin-top:26px}
+  .risk .measure{position:absolute;left:120px;right:120px;top:900px;display:flex;align-items:baseline;gap:40px;border-top:2px solid var(--grey);padding-top:30px}
+  .risk .measure .k{font-size:26px;color:var(--mute);white-space:nowrap}
+  .risk .measure .v{font-size:44px;font-weight:600}
+
+  /* === 08 GP2 === */
+  .gp2 .quote{position:absolute;left:120px;top:150px;font-size:96px;font-weight:600;line-height:1.05;letter-spacing:-2px}
+  .gp2 .who{position:absolute;left:124px;top:276px;font-size:28px;color:var(--mute)}
+  .gp2 .money{position:absolute;left:120px;top:470px;width:700px}
+  .gp2 .money .mono{font-size:230px;color:var(--blue);letter-spacing:-10px}
+  .gp2 .money .unit{font-size:44px;font-weight:600;margin-top:12px}
+  .gp2 .money .cap{font-size:28px;line-height:1.45;color:var(--mute);margin-top:18px}
+  .gp2 .steps{position:absolute;left:940px;top:470px;width:860px;display:grid;gap:56px}
+  .gp2 .step .k{font-size:24px;color:var(--blue);font-weight:600;margin-bottom:10px}
+  .gp2 .step .t{font-size:38px;font-weight:600;margin-bottom:20px}
+  .gp2 .one{width:56px;height:56px;background:var(--grey)}
+  .gp2 .many{width:824px;height:150px;background:
+      repeating-linear-gradient(to right,var(--bg) 0 8px,transparent 8px 64px),
+      repeating-linear-gradient(to bottom,var(--blue) 0 22px,transparent 22px 32px)}
+  .gp2 .src{position:absolute;left:120px;bottom:60px;font-size:20px;color:var(--mute)}
+
+  /* === 09 LESSONS === */
+  .les .h1{position:absolute;left:120px;top:150px}
+  .les .list{position:absolute;left:120px;right:120px;top:370px;display:grid;gap:60px}
+  .les .item{display:grid;grid-template-columns:200px 1fr;gap:56px;align-items:start}
+  .les .item .stripes{height:110px;--c:var(--blue);--s:16px;--p:24px;margin-top:6px}
+  .les .item .t{font-size:52px;font-weight:600;line-height:1.15;letter-spacing:-.5px}
+  .les .item .c{font-size:28px;color:var(--mute);margin-top:12px}
+
+  /* === 10 CLOSE === */
+  .end .band{position:absolute;left:0;right:0;top:198px;height:176px}
+  .end .lines{position:absolute;inset:0;left:1100px;--c:var(--blue-dim)}
+  .end .mark{position:absolute;left:112px;top:-120px;font-weight:700;font-size:250px;line-height:1.3;letter-spacing:-6px;color:var(--ink)}
+  .end .q{position:absolute;left:120px;top:640px;width:1300px;font-size:52px;font-style:italic;line-height:1.3;color:var(--ink)}
+  .end .qa{position:absolute;right:120px;bottom:96px;font-family:var(--mono);font-size:96px;color:var(--blue);letter-spacing:-3px}
+  .end .meta{position:absolute;left:120px;bottom:96px;font-size:26px;color:var(--mute)}
+
+  /* === CHROME (outside the stage) === */
+  .deck-controls{left:auto;right:28px;transform:none;font-family:var(--mono);font-size:14px;color:rgba(238,242,250,.45);letter-spacing:1px}
+  .progress{position:fixed;left:0;bottom:0;height:3px;background:var(--blue);z-index:1000;transition:width .4s var(--ease)}
+  .edit-on [contenteditable]{outline:1px dashed rgba(69,137,255,.6);outline-offset:4px}
+  .edit-badge{position:fixed;left:16px;top:16px;z-index:1001;font:14px var(--mono);color:#06112a;background:var(--blue);padding:6px 10px;display:none}
+  .edit-on .edit-badge{display:block}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage" aria-label="IBM 2005 seminar">
+
+  <!-- === 01 COVER === -->
+  <section class="slide cover active" aria-label="Bìa">
+    <div class="band"><div class="lines stripes grow"></div><div class="mark reveal">IBM</div></div>
+    <h1 class="reveal d2">Gã khổng lồ và bài toán<br>cạnh tranh toàn cầu</h1>
+    <div class="meta reveal d3">
+      <div><b>Case study</b>Hệ thống thông tin doanh nghiệp</div>
+      <div><b>Seminar</b>12/2026</div>
+    </div>
+    <div class="year reveal d4">2005</div>
+  </section>
+
+  <!-- === 02 HOOK === -->
+  <section class="slide hook" aria-label="Mở đầu">
+    <div class="place reveal">Bangalore, Ấn Độ</div>
+    <div class="q reveal d1">Cơn ác mộng của ai?</div>
+    <p class="lead reveal d2">Kỹ sư <em>Wipro</em> không còn viết code thuê. Họ đang tư vấn cho một chuỗi bán lẻ lớn của Mỹ:</p>
+    <div class="asks">
+      <div class="ask reveal d3"><div class="stripes grow d3"></div><span>Thu ngân đứng ở quầy, hay cầm máy đi quanh cửa hàng?</span></div>
+      <div class="ask reveal d4"><div class="stripes grow d4"></div><span>Hàng nào cần theo dõi điện tử?</span></div>
+      <div class="ask reveal d5"><div class="stripes grow d5"></div><span>Khuyến mãi nên chạy bao lâu?</span></div>
+    </div>
+  </section>
+
+  <!-- === 03 COMPANY === -->
+  <section class="slide co" aria-label="Công ty">
+    <div class="sec">Công ty</div>
+    <div class="left">
+      <div class="tag reveal">Big Blue</div>
+      <div class="h1 reveal d1">Công ty IT lớn nhất thế giới năm 2005</div>
+      <div class="stats">
+        <div class="stat reveal d2"><div class="mono" data-to="320000">320.000</div><div class="cap">nhân viên</div></div>
+        <div class="stat reveal d3"><div class="mono">5,7 tỷ USD</div><div class="cap">chi cho R&amp;D mỗi năm</div></div>
+      </div>
+    </div>
+    <div class="rev">
+      <div class="top stripes grow d2"></div>
+      <div class="bot stripes grow d4"></div>
+    </div>
+    <div class="lab reveal d3" style="top:190px"><div class="mono blue">≈50%</div><div class="cap">doanh thu từ dịch vụ</div></div>
+    <div class="lab reveal d5" style="top:542px"><div class="cap">phần còn lại</div></div>
+    <div class="foot reveal d6">Dịch vụ là động lực tăng trưởng chính, và cũng là nơi đối thủ đang tấn công.</div>
+  </section>
+
+  <!-- === 04 PINCER === -->
+  <section class="slide pin" aria-label="Gọng kìm 3 phía">
+    <div class="sec">Vấn đề</div>
+    <div class="h1 reveal">Gọng kìm 3 phía</div>
+    <svg class="ln" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path d="M1000 420 C 1250 420, 1350 640, 1480 660"/>
+      <path d="M1000 640 L 1480 660"/>
+      <path d="M1000 860 C 1250 860, 1350 680, 1480 660"/>
+    </svg>
+    <div class="force reveal d1" style="top:360px"><b>Đối thủ</b><span>Wipro, Infosys, TCS chuyển từ gia công sang tư vấn,<br>đúng mảng lãi cao nhất của IBM.</span></div>
+    <div class="force reveal d2" style="top:580px"><b>Chi phí</b><span>Hơn 80% nhân sự ở nước lương cao.<br>164.000 người hưởng lương hưu.</span></div>
+    <div class="force reveal d3" style="top:800px"><b>Phố Wall</b><span>Quý 1/2005, lợi nhuận hụt kỳ vọng.</span></div>
+    <div class="target reveal d4">IBM</div>
+  </section>
+
+  <!-- === 05 PROBLEM === -->
+  <section class="slide prob" aria-label="Vấn đề HTTT">
+    <div class="sec">Vấn đề HTTT</div>
+    <div class="h2 reveal">Con người, quy trình, công nghệ của IBM được xây cho một thế giới chi phí cao.</div>
+    <div class="half reveal d2" style="left:120px">
+      <div class="k">Trước mắt</div>
+      <div class="qq">Làm sao báo giá ngang Wipro?</div>
+      <div class="to">Giải pháp 1</div>
+    </div>
+    <div class="div stripes reveal d3"></div>
+    <div class="half reveal d4" style="left:1060px">
+      <div class="k">Lâu dài</div>
+      <div class="qq blue">Giá đã ngang, lấy gì để khách vẫn chọn IBM?</div>
+      <div class="to">Giải pháp 2</div>
+    </div>
+  </section>
+
+  <!-- === 06 GP1 === -->
+  <section class="slide gp1" aria-label="Giải pháp 1">
+    <div class="sec">Giải pháp 1: chuỗi cung ứng dịch vụ</div>
+    <div class="h2 reveal">Giữ người gần khách hàng. Chuyển việc viết phần mềm sang nơi chi phí thấp.</div>
+    <div class="rows">
+      <div class="row cut reveal d1"><div><div class="num mono" data-to="14500">14.500</div><div class="cap">việc làm bị cắt (4/2005), chủ yếu ở châu Âu</div></div><div class="bar stripes grow d2" style="width:27.9%"></div></div>
+      <div class="row hire reveal d2"><div><div class="num mono" data-to="26000">26.000</div><div class="cap">lập trình viên ở Ấn Độ, Brazil, TQ</div></div><div class="bar stripes grow d3" style="width:50%"></div></div>
+      <div class="row fc reveal d3"><div><div class="num mono" data-to="52000" data-suffix="+">52.000+</div><div class="cap">nhân sự dịch vụ tại Ấn Độ (dự báo)</div></div><div class="bar stripes grow d4" style="width:100%"></div></div>
+    </div>
+    <div class="src reveal d5">Con số 52.000+ là dự báo của Goldman Sachs. Độ dài thanh theo đúng tỉ lệ.</div>
+  </section>
+
+  <!-- === 07 RISK === -->
+  <section class="slide risk" aria-label="Rủi ro của giải pháp 1">
+    <div class="sec">Giải pháp 1: cái giá phải trả</div>
+    <div class="h1 reveal">Code đúng spec, nhưng spec thiếu.</div>
+    <div class="spec">
+      <div class="st grow d1" style="top:0"></div>
+      <div class="st grow d1" style="top:58px"></div>
+      <div class="st grow d2" style="top:116px"></div>
+      <div class="st grow d2" style="top:174px"></div>
+      <div class="st gone reveal d5" style="top:232px"><span class="gone-lab">quy tắc chỉ một người biết</span></div>
+      <div class="st grow d3" style="top:290px"></div>
+      <div class="st grow d3" style="top:348px"></div>
+      <div class="st grow d4" style="top:406px"></div>
+    </div>
+    <div class="story reveal d3">
+      Một quy tắc khuyến mãi chỉ chuyên gia lâu năm nắm được.
+      <p class="body">Người đó bị cắt trước khi kịp bàn giao. Đội mới viết code đúng từng dòng spec, và vẫn sai.</p>
+    </div>
+    <div class="measure reveal d6"><span class="k">Thước đo đúng</span><span class="v">Tổng chi phí dự án, tính cả bàn giao và sửa lỗi</span></div>
+  </section>
+
+  <!-- === 08 GP2 === -->
+  <section class="slide gp2" aria-label="Giải pháp 2">
+    <div class="sec">Giải pháp 2: cho đi công nghệ</div>
+    <div class="quote reveal">“Làm cho chiếc bánh to hơn.”</div>
+    <div class="who reveal d1">Sam Palmisano, CEO IBM</div>
+    <div class="money reveal d2">
+      <div class="mono" data-to="150">150</div>
+      <div class="unit">triệu USD mỗi năm</div>
+      <div class="cap">phần mềm, bằng sáng chế, ý tưởng IBM cho đi. Song song là đầu tư mạnh vào mã nguồn mở như Linux.</div>
+    </div>
+    <div class="steps">
+      <div class="step reveal d3"><div class="k">Bước 1</div><div class="t">Thử miễn phí ở 1 cửa hàng</div><div class="one"></div></div>
+      <div class="step reveal d4"><div class="k">Bước 2</div><div class="t">Triển khai có phí cho hàng trăm cửa hàng</div><div class="many grow d5"></div></div>
+    </div>
+    <div class="src reveal d6">150 triệu USD là ước tính của tạp chí Fortune.</div>
+  </section>
+
+  <!-- === 09 LESSONS === -->
+  <section class="slide les" aria-label="Bài học">
+    <div class="sec">Bài học</div>
+    <div class="h1 reveal">Ba bài học</div>
+    <div class="list">
+      <div class="item reveal d1"><div class="stripes grow d2"></div><div><div class="t">Hiểu việc trước khi chuyển việc đi</div><div class="c">Quy tắc nằm trong đầu người bị cắt, không nằm trong spec.</div></div></div>
+      <div class="item reveal d3"><div class="stripes grow d4"></div><div><div class="t">Cho đi, nhưng biết khách trả tiền cho phần nào</div><div class="c">Công cụ IBM cho đi, Wipro cũng dùng được để chào giá.</div></div></div>
+      <div class="item reveal d5"><div class="stripes grow d6"></div><div><div class="t">Lý do khách thuê mình sẽ thay đổi</div><div class="c">Wipro đã đi từ viết code thuê sang tư vấn.</div></div></div>
+    </div>
+  </section>
+
+  <!-- === 10 CLOSE === -->
+  <section class="slide end" aria-label="Kết">
+    <div class="band"><div class="lines stripes grow"></div><div class="mark reveal">Cảm ơn</div></div>
+    <p class="q reveal d2">“Công nghệ chỉ có giá trị khi biến thành kết quả mà khách hàng đo được.”</p>
+    <div class="meta reveal d3">Seminar Hệ thống thông tin doanh nghiệp, 12/2026</div>
+    <div class="qa reveal d4">Hỏi đáp</div>
+  </section>
+
+</main>
+<div class="deck-controls" id="deckCounter" aria-live="polite"></div>
+<div class="progress" id="progress"></div>
+<div class="edit-badge">Đang sửa chữ (E để tắt, Ctrl+S để tải file)</div>
+</div>
+<script>
+if (location.search.includes('static')) document.documentElement.classList.add('static');
+/* === INLINE EDIT RESTORE (before controller) === */
+const EDIT_KEY='ibm-deck-edits-v1';
+try{const saved=localStorage.getItem(EDIT_KEY); if(saved) document.getElementById('deckStage').innerHTML=saved;}catch(e){}
+
+/* === SLIDE CONTROLLER === */
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.counter = document.getElementById('deckCounter');
+    this.bar = document.getElementById('progress');
+    let saved = 0; try { saved = +localStorage.getItem('ibm-deck-pos') || 0; } catch (e) {}
+    const h = location.hash.match(/^#(\d+)$/); if (h) saved = +h[1] - 1;
+    this.i = 0;
+    this.scale(); addEventListener('resize', () => this.scale());
+    this.keys(); this.touch(); this.wheel();
+    this.show(saved);
+  }
+  scale() {
+    const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+    this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+  }
+  keys() {
+    addEventListener('keydown', e => {
+      if (e.target.isContentEditable) return;
+      if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); this.show(this.i + 1); }
+      if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); this.show(this.i - 1); }
+      if (e.key === 'Home') this.show(0);
+      if (e.key === 'End') this.show(this.slides.length - 1);
+      if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    });
+  }
+  touch() {
+    let x0 = null;
+    addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) this.show(this.i + (dx < 0 ? 1 : -1));
+    });
+  }
+  wheel() {
+    let lock = false;
+    addEventListener('wheel', e => {
+      if (document.body.classList.contains('edit-on')) return;
+      if (lock || Math.abs(e.deltaY) < 30) return;
+      lock = true; setTimeout(() => lock = false, 700);
+      this.show(this.i + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: true });
+  }
+  show(n) {
+    this.i = Math.max(0, Math.min(n, this.slides.length - 1));
+    this.slides.forEach((s, k) => { s.classList.toggle('active', k === this.i); s.classList.toggle('visible', k === this.i); });
+    this.counter.textContent = `${String(this.i + 1).padStart(2,'0')} / ${this.slides.length}`;
+    this.bar.style.width = ((this.i + 1) / this.slides.length * 100) + '%';
+    try { localStorage.setItem('ibm-deck-pos', this.i); } catch (e) {}
+    this.count(this.slides[this.i]);
+  }
+  count(slide) {                       // count-up for big numbers
+    if (document.documentElement.classList.contains('static')) return;
+    slide.querySelectorAll('[data-to]').forEach(el => {
+      const to = +el.dataset.to, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1100;
+      const fmt = v => Math.round(v).toLocaleString('de-DE') + suf;
+      const tick = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  }
+}
+const deck = new SlidePresentation();
+
+/* === INLINE EDITING (E to toggle, Ctrl+S to download) === */
+(function(){
+  const sel = '.slide h1,.slide p,.slide span,.slide b,.slide .h1,.slide .h2,.slide .q,.slide .qq,.slide .k,.slide .t,.slide .c,.slide .cap,.slide .sec,.slide .tag,.slide .who,.slide .quote,.slide .src,.slide .foot,.slide .place,.slide .story,.slide .meta div,.slide .qa,.slide .year';
+  let on = false;
+  const save = () => { try {
+    const clone = deck.stage.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.slide').forEach(s => s.classList.remove('active','visible'));
+    clone.querySelectorAll('.slide')[0].classList.add('active');
+    localStorage.setItem(EDIT_KEY, clone.innerHTML);
+  } catch(e){} };
+  addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) {
+      on = !on; document.body.classList.toggle('edit-on', on);
+      document.querySelectorAll(sel).forEach(n => on ? n.setAttribute('contenteditable','true') : n.removeAttribute('contenteditable'));
+      if (!on) save();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault(); save();
+      const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], {type:'text/html'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ibm-seminar-edited.html'; a.click();
+    }
+  });
+  addEventListener('input', () => { if (on) save(); });
+})();
+</script>
+</body>
+</html>

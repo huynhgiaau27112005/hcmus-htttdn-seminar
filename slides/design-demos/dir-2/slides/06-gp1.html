@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=1920">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#121417; --mute:#5c6370; --blue:#0043ce; --grey:#a3aab5; }
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;color:var(--ink);font-family:'Inter',sans-serif}
+  .slide{position:relative;width:1920px;height:1080px;padding:80px 120px;box-sizing:border-box}
+  .top{display:flex;justify-content:space-between;font-size:22px;color:var(--mute);padding-bottom:22px;border-bottom:3px solid var(--ink)}
+  .top b{color:var(--blue);font-weight:600}
+  h1{font-family:'Newsreader',serif;font-weight:400;font-size:72px;line-height:1.08;letter-spacing:-1.2px;margin:56px 0 0;max-width:1550px}
+  .sub{font-size:24px;color:var(--mute);margin-top:22px}
+  .chart{position:absolute;left:120px;right:120px;top:500px;height:420px}
+  .axis{position:absolute;left:560px;right:0;top:0;bottom:40px}
+  .tick{position:absolute;top:0;bottom:0;border-left:1px solid #e2e5ea}
+  .tick span{position:absolute;bottom:-40px;left:-14px;font-size:18px;color:var(--mute)}
+  .tick.zero{border-left:2px solid var(--ink)}
+  .r{position:absolute;left:0;right:0;height:84px;display:flex;align-items:center}
+  .lab{width:530px;text-align:right;padding-right:30px;font-size:26px;line-height:1.25}
+  .lab small{display:block;font-size:20px;color:var(--mute)}
+  .b{position:absolute;left:560px;height:60px;top:12px}
+  .v{position:absolute;top:22px;font-size:30px;font-weight:600;padding-left:14px}
+  .src{position:absolute;left:120px;bottom:56px;font-size:18px;color:var(--mute)}
+</style></head>
+<body><section class="slide">
+  <div class="top"><span><b>Giải pháp 1</b> Chuỗi cung ứng dịch vụ</span><span>IBM, 2005</span></div>
+  <h1>IBM giữ người gần khách hàng, dời việc viết phần mềm sang nơi chi phí thấp</h1>
+  <div class="sub">Số người, năm 2005</div>
+  <div class="chart">
+    <div class="axis">
+      <div class="tick zero" style="left:0"><span>0</span></div>
+      <div class="tick" style="left:16.67%"><span>10k</span></div>
+      <div class="tick" style="left:33.33%"><span>20k</span></div>
+      <div class="tick" style="left:50%"><span>30k</span></div>
+      <div class="tick" style="left:66.67%"><span>40k</span></div>
+      <div class="tick" style="left:83.33%"><span>50k</span></div>
+    </div>
+    <div class="r" style="top:20px"><div class="lab">Việc làm bị cắt<small>4/2005</small></div>
+      <div class="b" style="width:calc((100% - 560px) * .2417);background:var(--grey)"></div>
+      <div class="v" style="left:calc(560px + (100% - 560px) * .2417)">14.500</div></div>
+    <div class="r" style="top:140px"><div class="lab">Lập trình viên mới<small>Ấn Độ, Brazil, Trung Quốc</small></div>
+      <div class="b" style="width:calc((100% - 560px) * .4333);background:var(--blue)"></div>
+      <div class="v" style="left:calc(560px + (100% - 560px) * .4333);color:var(--blue)">26.000</div></div>
+    <div class="r" style="top:260px"><div class="lab">Nhân sự tại Ấn Độ<small>dự báo</small></div>
+      <div class="b" style="width:calc((100% - 560px) * .8667);background:repeating-linear-gradient(135deg,var(--blue) 0 3px,#fff 3px 12px);outline:2px solid var(--blue);outline-offset:-2px"></div>
+      <div class="v" style="left:calc(560px + (100% - 560px) * .8667);color:var(--blue)">52.000+</div></div>
+  </div>
+  <div class="src">Nguồn: case study IBM (2005). Thanh gạch chéo là số dự báo.</div>
+</section></body></html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM 2005: Gã khổng lồ và bài toán cạnh tranh toàn cầu</title>
+<!--FONTS--><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><!--/FONTS-->
+<style>
+  :root{
+    --bg:#ffffff; --paper:#f3f5f8; --ink:#161616; --mute:#525a68; --line:#dfe3e9;
+    --blue:#0f62fe; --logo:#1f70c1; --soft:#d6e4ff; --red:#da1e28; --redsoft:#fbd5d7; --grey:#a2a9b4;
+    --sans:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+    --stage-bg:#e9ecf1; --slide-bg:var(--bg);
+    --ease:cubic-bezier(0.16,1,0.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  /* === FIXED 16:9 STAGE: MANDATORY BASE STYLES === */
+  html, body { width:100%; height:100%; margin:0; overflow:hidden; background:var(--stage-bg,#000); }
+  .deck-viewport { position:fixed; inset:0; overflow:hidden; background:var(--stage-bg,#000); }
+  .deck-stage { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; transform-origin:0 0; background:var(--slide-bg,#fff); }
+  .slide { position:absolute; inset:0; width:1920px; height:1080px; overflow:hidden; display:block; visibility:hidden; opacity:0; pointer-events:none; background:var(--slide-bg,#fff); }
+  .slide.active, .slide.visible { visibility:visible; opacity:1; pointer-events:auto; z-index:1; }
+  img, video, canvas, svg { max-width:100%; max-height:100%; }
+  .band img{max-width:none !important;max-height:none !important}
+  .deck-controls { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:1000; }
+  @media print {
+    html, body { width:1920px; height:auto; overflow:visible; background:#fff; }
+    .deck-viewport { position:static; overflow:visible; background:#fff; }
+    .deck-stage { position:static; width:auto; height:auto; transform:none !important; background:none; }
+    .slide { position:relative; display:block !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; width:1920px; height:1080px; break-after:page; page-break-after:always; }
+    .slide:last-child { break-after:auto; page-break-after:auto; }
+    .deck-controls, .progress { display:none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.2s !important; }
+  }
+  .static *, .static *::before, .static *::after{transition:none !important;animation-delay:0s !important;animation-duration:0.01ms !important}
+
+  /* === SHARED === */
+  .slide{color:var(--ink);font-family:var(--sans)}
+  .sec{position:absolute;left:120px;top:72px;font-size:24px;font-weight:600;color:var(--blue);z-index:5}
+  .title{position:absolute;left:120px;top:118px;font-weight:600;font-size:76px;line-height:1.08;letter-spacing:-1.5px;z-index:5}
+  .mono{font-family:var(--mono);letter-spacing:-2px;line-height:1}
+  .logo{display:block;object-fit:contain}
+  .stripes{background:repeating-linear-gradient(to bottom,var(--c,var(--logo)) 0 var(--s,20px),transparent var(--s,20px) var(--p,38px))}
+  /* entry reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .visible .rv{opacity:1;transform:none}
+  .d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}.d4{transition-delay:.6s}.d5{transition-delay:.9s}.d6{transition-delay:1.2s}
+  /* click steps: .sN appears at step N */
+  .s1,.s2,.s3,.s4,.s5{opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .k1 .s1,.k2 .s2,.k3 .s3,.k4 .s4,.k5 .s5{opacity:1;transform:none}
+
+  /* === 01 COVER === */
+  .cover .bands{position:absolute;left:120px;top:150px;width:760px;height:284px}
+  .cover .band{position:absolute;left:0;width:760px;height:20px;overflow:hidden;transform:translateX(-110%);opacity:0;transition:transform 1s var(--ease),opacity .4s}
+  .cover .band img{position:absolute;left:0;width:760px;height:283.6px}
+  .visible.cover .band{transform:none;opacity:1}
+  .cover .ext{position:absolute;left:920px;right:0;top:150px;height:284px;--c:var(--soft);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .9s}
+  .visible.cover .ext{transform:none}
+  .cover h1{position:absolute;left:120px;top:560px;font-weight:600;font-size:88px;line-height:1.06;letter-spacing:-2px}
+  .cover .meta{position:absolute;left:120px;bottom:90px;font-size:28px;color:var(--mute)}
+  .cover .meta b{color:var(--ink);font-weight:600}
+  .cover .year{position:absolute;right:120px;bottom:70px;font-family:var(--mono);font-size:170px;color:var(--blue);letter-spacing:-8px;line-height:1}
+
+  /* === 02 BANGALORE (globe + Wipro) === */
+  .globe svg.g{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none}
+  .globe .sphere{fill:#f3f6fb;stroke:#c9d2e0;stroke-width:2}
+  .globe .grat{fill:none;stroke:#e2e8f1;stroke-width:1}
+  .globe .land{fill:#d5dae2;stroke:#fff;stroke-width:.8}
+  .globe .land.in{transition:fill .8s}
+  .globe.arrived .land.in{fill:var(--blue)}
+  .globe .usarc{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease)}
+  .globe.k3 .usarc{stroke-dashoffset:0}
+  .globe .us{position:absolute;font-size:28px;font-weight:700;color:var(--red);background:#fff;padding:4px 14px;border:3px solid var(--red);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s 1s;white-space:nowrap}
+  .globe.k3 .us{opacity:1}
+  .globe .pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--red);opacity:0;transform:scale(0);transition:all .6s var(--spring)}
+  .globe .pin::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px solid var(--red);animation:pulse 1.6s infinite}
+  .globe.arrived .pin{opacity:1;transform:none}
+  @keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+  .globe .city{position:absolute;left:112px;top:100px;font-size:140px;font-weight:700;letter-spacing:-5px;line-height:1;opacity:0;transform:translateY(30px);transition:all .9s var(--ease)}
+  .globe .country{position:absolute;left:120px;top:250px;font-size:48px;color:var(--blue);font-weight:600;opacity:0;transition:opacity .8s .3s}
+  .globe.arrived .city,.globe.arrived .country{opacity:1;transform:none}
+  .globe .wlogo{position:absolute;left:120px;top:345px;height:140px;width:auto}
+  .globe .line{position:absolute;left:120px;font-size:84px;font-weight:700;letter-spacing:-2.5px;line-height:1}
+  .globe .old{top:510px;color:var(--grey)}
+  .globe .old::after{content:"";position:absolute;left:-8px;top:52%;height:10px;width:0;background:var(--red);transition:width .7s var(--ease) .6s}
+  .globe.k1 .old::after{width:calc(100% + 16px)}
+  .globe .new{top:610px;color:var(--blue)}
+  .globe .for{position:absolute;left:120px;top:752px;font-size:32px;color:var(--mute)}
+  .globe .qs{position:absolute;left:120px;right:120px;top:820px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .globe .q{display:flex;align-items:center;gap:24px;font-size:32px;font-weight:600;line-height:1.2}
+  .globe .q svg{width:100px;height:100px;flex:none;stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* === 04 NIGHTMARE === */
+  .night .q{position:absolute;left:0;right:0;top:390px;text-align:center;font-size:170px;font-weight:700;letter-spacing:-6px;transition:all 1s var(--ease)}
+  .night.k1 .q{top:120px;font-size:72px;letter-spacing:-1px;color:var(--mute)}
+  .night .big{position:absolute;left:510px;top:400px;width:900px;height:336px}
+  .night .big .band{position:absolute;left:0;width:900px;height:23.4px;overflow:hidden;transform:translateX(-140%);opacity:0;transition:transform .9s var(--ease),opacity .3s}
+  .night .big .band img{position:absolute;left:0;width:900px;height:335.8px}
+  .night.k1 .big .band{transform:none;opacity:1}
+  .night .sub{position:absolute;left:0;right:0;top:820px;text-align:center;font-size:36px;color:var(--mute)}
+
+  /* === 05 GIANT === */
+  .giant .left{position:absolute;left:120px;top:150px;width:720px}
+  .giant .tag{font-family:var(--mono);font-size:32px;color:var(--blue)}
+  .giant h2{font-size:70px;font-weight:600;line-height:1.08;letter-spacing:-1.5px;margin-top:14px}
+  .giant .n{font-size:150px;color:var(--blue);margin-top:60px;letter-spacing:-6px}
+  .giant .nl{font-size:32px;color:var(--mute);margin-top:8px}
+  .giant .rd{font-size:34px;margin-top:44px}
+  .giant .rd b{font-family:var(--mono);font-size:56px;font-weight:600;letter-spacing:-2px}
+  .giant .crowd{position:absolute;right:110px;top:140px;display:grid;grid-template-columns:repeat(20,34px);gap:12px 10px}
+  .giant .crowd svg{width:34px;height:38px;fill:var(--ink);opacity:0;transform:translateY(12px) scale(.6)}
+  .visible.giant .crowd svg{animation:pop .5s var(--spring) forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .giant .key{position:absolute;right:110px;top:960px;font-size:24px;color:var(--mute)}
+
+  /* === 06 PINCER === */
+  .pin2 .title{width:600px}
+  .pin2 .lede{position:absolute;left:120px;top:330px;width:520px;font-size:34px;line-height:1.35;color:var(--red);font-weight:600}
+  .pin2 svg.tri{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none;overflow:visible}
+  .pin2 .poly{fill:rgba(218,30,40,0);stroke:var(--grey);stroke-width:3;stroke-dasharray:12 10;transform-origin:1200px 600px;transition:all 1s var(--ease)}
+  .pin2.k4 .poly{transform:scale(.72);stroke:var(--red);fill:rgba(218,30,40,.06);stroke-dasharray:none}
+  .pin2 .arw{opacity:0;transition:opacity .4s .5s}
+  .pin2.k4 .arw{opacity:1}
+  .pin2 .arw path{stroke:var(--red);stroke-width:6;fill:none;marker-end:url(#ah)}
+  .pin2 .core{position:absolute;left:1060px;top:548px;width:280px;transition:transform .8s var(--ease)}
+  .pin2.k4 .core{animation:shake .5s 1s 2}
+  @keyframes shake{0%,100%{transform:scale(.9)}25%{transform:scale(.9) translateX(-8px)}75%{transform:scale(.9) translateX(8px)}}
+  .pin2 .node{position:absolute;width:420px;margin-left:-210px;text-align:center;transition:opacity .6s var(--ease),transform 1s var(--ease)}
+  .pin2 .node b{display:block;font-size:44px;font-weight:700;margin-bottom:10px}
+  .pin2 .node span{font-size:28px;color:var(--mute);line-height:1.3}
+  .pin2 .node .logos{display:flex;justify-content:center;align-items:center;gap:22px;margin-bottom:14px}
+  .pin2 .node .logos img{height:56px;width:auto}
+  .pin2 .node .ic{width:76px;height:76px;margin:0 auto 10px;stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .pin2 .n1{left:1200px;top:40px} .pin2 .n2{left:760px;top:880px} .pin2 .n3{left:1640px;top:880px}
+  .pin2.k4 .n1{transform:translateY(40px)} .pin2.k4 .n2{transform:translate(60px,-30px)} .pin2.k4 .n3{transform:translate(-60px,-30px)}
+
+  /* === 07 STAIRS === */
+  .stairs .stp{position:absolute;bottom:0;background:var(--paper);border-top:6px solid var(--ink)}
+  .stairs .st1{left:120px;width:460px;height:240px}
+  .stairs .st2{left:580px;width:420px;height:420px}
+  .stairs .st3{left:1000px;width:800px;height:600px;border-top-color:var(--blue)}
+  .stairs .lab{position:absolute;left:28px;bottom:28px;font-size:34px;font-weight:600}
+  .stairs .lab small{display:block;font-size:24px;font-weight:400;color:var(--mute);margin-top:6px}
+  .stairs .ibm{position:absolute;left:1600px;top:400px;width:180px}
+  .stairs .crew{position:absolute;left:1030px;top:400px;display:flex;align-items:flex-end;gap:26px;transform:translate(-880px,360px);transition:transform 1.1s var(--spring)}
+  .stairs .crew img{height:48px;width:auto}
+  .stairs .crew img.tcs{height:80px}
+  .stairs.k1 .crew{transform:translate(-430px,180px)}
+  .stairs.k2 .crew{transform:none}
+  .stairs .note{position:absolute;left:120px;top:330px;width:820px;font-size:34px;line-height:1.35}
+  .stairs .note em{font-style:normal;color:var(--red);font-weight:700}
+
+  /* === 08 SCALE === */
+  .scale svg.sc{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none}
+  .scale .pan{position:absolute;width:520px;margin-left:-260px;text-align:center}
+  .scale .pan img{height:70px;width:auto;margin:0 auto 18px}
+  .scale .w{background:var(--ink);color:#fff;font-size:28px;font-weight:600;padding:18px 20px;margin-top:10px;line-height:1.25}
+  .scale .w.lite{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+  .scale .verdict{position:absolute;left:0;right:0;top:960px;text-align:center;font-size:34px;color:var(--mute)}
+
+  /* === 09 GEARS === */
+  .gears .title{width:1500px;font-size:64px}
+  .gears svg.gw{position:absolute;left:90px;top:330px;width:820px;height:680px;max-width:none;max-height:none;overflow:visible}
+  .gears .gear{fill:var(--paper);stroke:var(--ink);stroke-width:4}
+  .gears .gear.blue{fill:var(--soft);stroke:var(--blue)}
+  .gears .spin{animation:spin 14s linear infinite;transform-box:fill-box;transform-origin:center}
+  .gears .spin.rev{animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .gears .gl{font-size:30px;font-weight:600;text-anchor:middle;fill:var(--ink);font-family:var(--sans)}
+  .gears svg.fork{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none;pointer-events:none}
+  .gears .fork path{fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset .9s var(--ease)}
+  .gears.k1 .fork .f1,.gears.k2 .fork .f2{stroke-dashoffset:0}
+  .gears .end{position:absolute;left:1290px;width:520px}
+  .gears .end .k{font-size:26px;color:var(--mute)}
+  .gears .end .qq{font-size:44px;font-weight:700;line-height:1.15;margin-top:8px}
+  .gears .end .to{display:inline-block;margin-top:14px;font-size:24px;font-weight:600;color:#fff;background:var(--blue);padding:6px 14px}
+
+  /* === 10 MAP === */
+  .map svg.m{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none}
+  .map .land{fill:#e1e5eb;stroke:#fff;stroke-width:.7;transition:fill .7s}
+  .map.k1 .land.hi{fill:#f4b9bd}
+  .map.k2 .land.lo{fill:var(--blue)}
+  .map .arc{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s var(--ease)}
+  .map.k2 .arc{stroke-dashoffset:0}
+  .map .badge{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:all .6s var(--spring);background:#fff;border:3px solid var(--ink);padding:10px 18px;text-align:center;white-space:nowrap;box-shadow:0 8px 0 rgba(22,22,22,.08)}
+  .map .badge b{display:block;font-family:var(--mono);font-size:54px;letter-spacing:-2px;line-height:1}
+  .map .badge span{font-size:22px;color:var(--mute)}
+  .map .b1{border-color:var(--red)} .map .b1 b{color:var(--red)}
+  .map .b2,.map .b3{border-color:var(--blue)} .map .b2 b,.map .b3 b{color:var(--blue)}
+  .map.k1 .b1,.map.k2 .b2,.map.k3 .b3{opacity:1;transform:translate(-50%,-50%)}
+  .map .src{position:absolute;left:120px;bottom:44px;font-size:20px;color:var(--mute)}
+
+  /* === 11 SPEC === */
+  .spec .rows{position:absolute;left:120px;top:360px;width:760px;height:520px}
+  .spec .st{position:absolute;left:0;width:760px;height:38px;background:var(--ink)}
+  .spec .st.go{background:var(--blue);transition:transform 1.6s cubic-bezier(.55,0,.8,.3),opacity .4s 1.3s}
+  .spec.k1 .st.go{transform:translateX(1400px);opacity:0}
+  .spec .who{position:absolute;left:776px;top:-30px;width:56px;height:88px;fill:var(--blue);transition:transform 1.6s cubic-bezier(.55,0,.8,.3),opacity .4s 1.3s}
+  .spec.k1 .who{transform:translateX(1400px);opacity:0}
+  .spec .hole{position:absolute;left:0;width:760px;height:38px;outline:4px dashed var(--red);outline-offset:-4px;opacity:0;transition:opacity .5s 1.2s}
+  .spec.k1 .hole{opacity:1}
+  .spec .hole span{position:absolute;left:20px;top:2px;font-size:24px;line-height:34px;color:var(--red);font-weight:600}
+  .spec .side{position:absolute;left:1000px;top:380px;width:800px;font-size:38px;line-height:1.4}
+  .spec .side p+p{margin-top:26px;color:var(--mute)}
+
+  /* === 12 ICEBERG === */
+  .ice svg.ib{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none}
+  .ice .water{fill:#e3edff}
+  .ice .wl{stroke:var(--blue);stroke-width:4}
+  .ice .top{fill:#fff;stroke:var(--ink);stroke-width:4}
+  .ice .under{fill:#bcd3ff;stroke:var(--blue);stroke-width:4;opacity:.15;transition:opacity 1s var(--ease)}
+  .ice.k1 .under{opacity:1}
+  .ice .lbl{position:absolute;font-weight:700}
+  .ice .l1{left:1440px;top:250px;font-size:40px}
+  .ice .l1 small{display:block;font-size:26px;font-weight:400;color:var(--mute)}
+  .ice .l2{left:1560px;top:640px;font-size:46px;color:var(--blue)}
+  .ice .l2 small{display:block;font-size:28px;font-weight:400;color:var(--ink);margin-top:8px}
+  .ice .total{position:absolute;left:120px;top:820px;width:700px;font-size:40px;font-weight:700;line-height:1.25}
+  .ice .total span{display:block;font-size:26px;font-weight:400;color:var(--mute);margin-bottom:8px}
+
+  /* === 13 PIE === */
+  .pie .quote{position:absolute;left:120px;top:110px;font-size:80px;font-weight:700;letter-spacing:-2px;line-height:1.05}
+  .pie .who{position:absolute;left:124px;top:206px;font-size:28px;color:var(--mute)}
+  .pie svg.pc{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none;overflow:visible}
+  .pie .disc{transform-origin:1240px 640px;transform:scale(.5);transition:transform 1.4s var(--spring)}
+  .pie.k2 .disc{transform:scale(1)}
+  .pie .gift{position:absolute;width:150px;height:96px;margin:-48px 0 0 -75px;display:flex;align-items:center;justify-content:center;background:#fff;opacity:0;transition:all 1s var(--ease)}
+  .pie .gift img{max-height:84px;max-width:140px}
+  .pie.k1 .gift{opacity:1;transform:translate(0,0) !important}
+  .pie .money{position:absolute;left:120px;top:470px;width:600px;opacity:0;transform:translateY(26px);transition:all .8s var(--ease) .5s}
+  .pie.k2 .money{opacity:1;transform:none}
+  .pie .money .mono{font-size:210px;color:var(--blue);letter-spacing:-10px}
+  .pie .money .u{font-size:46px;font-weight:700;margin-top:6px}
+  .pie .money .c{font-size:28px;color:var(--mute);margin-top:14px;line-height:1.4}
+  .pie .cap{position:absolute;left:120px;top:330px;width:560px;font-size:32px;line-height:1.35;color:var(--mute)}
+
+  /* === 14 STORES === */
+  .stores .one{position:absolute;left:150px;top:330px;width:400px;text-align:center}
+  .stores .one svg{width:260px;height:260px;stroke:var(--ink);stroke-width:5;fill:#fff;stroke-linejoin:round}
+  .stores .one .t{font-size:34px;font-weight:700;margin-top:10px}
+  .stores .one .t span{display:block;font-size:26px;font-weight:400;color:var(--mute)}
+  .stores .grid{position:absolute;left:720px;top:330px;display:grid;grid-template-columns:repeat(20,46px);gap:10px}
+  .stores .grid svg{width:46px;height:46px;stroke:var(--blue);stroke-width:7;fill:var(--soft);opacity:0;transform:scale(.3)}
+  .stores.k1 .grid svg{animation:pop .45s var(--spring) forwards}
+  .stores .gl{position:absolute;left:720px;top:910px;font-size:34px;font-weight:700}
+  .stores .gl span{font-size:26px;font-weight:400;color:var(--mute);display:block}
+  .stores .vs{position:absolute;left:150px;top:760px;display:flex;align-items:center;gap:40px}
+  .stores .vs img{height:60px;width:auto}
+  .stores .vs .w{opacity:0;transform:translateX(200px);transition:all .9s var(--spring)}
+  .stores.k2 .vs .w{opacity:1;transform:none}
+  .stores .vs b{font-size:40px;color:var(--mute);opacity:0;transition:opacity .4s .4s}
+  .stores.k2 .vs b{opacity:1}
+  .stores .edge{position:absolute;left:150px;top:880px;width:520px;font-size:28px;line-height:1.3;color:var(--red);font-weight:600}
+
+  /* === 15 LESSONS === */
+  .les .list{position:absolute;left:120px;right:120px;top:300px;display:grid;gap:56px}
+  .les .item{display:grid;grid-template-columns:150px 1fr;gap:50px;align-items:center}
+  .les .item svg{width:150px;height:150px;stroke:var(--blue);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .les .t{font-size:58px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+  .les .c{font-size:30px;color:var(--mute);margin-top:10px}
+
+  /* === 16 END === */
+  .end .bands{position:absolute;left:120px;top:170px;width:560px;height:209px}
+  .end .band{position:absolute;left:0;width:560px;height:14.6px;overflow:hidden;transform:translateX(-110%);opacity:0;transition:transform 1s var(--ease),opacity .3s}
+  .end .band img{position:absolute;left:0;width:560px;height:209px}
+  .visible.end .band{transform:none;opacity:1}
+  .end .ext{position:absolute;left:720px;right:0;top:170px;height:209px;--c:var(--soft);--s:14.6px;--p:27.8px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .8s}
+  .visible.end .ext{transform:none}
+  .end h1{position:absolute;left:112px;top:470px;font-size:200px;font-weight:700;letter-spacing:-8px;line-height:1}
+  .end .q{position:absolute;left:120px;top:730px;width:1250px;font-size:46px;font-style:italic;line-height:1.3}
+  .end .qa{position:absolute;right:120px;bottom:80px;font-family:var(--mono);font-size:100px;color:var(--blue);letter-spacing:-4px}
+
+  /* === CHROME (outside the stage) === */
+  .deck-controls{left:auto;right:26px;transform:none;font:14px var(--mono);color:rgba(22,22,22,.45);letter-spacing:1px}
+  .progress{position:fixed;left:0;bottom:0;height:4px;background:var(--blue);z-index:1000;transition:width .4s var(--ease)}
+</style>
+</head>
+<body>
+<!--LIBS--><script src="lib/d3-array.min.js"></script><script src="lib/d3-geo.min.js"></script><script src="lib/topojson-client.min.js"></script><script src="lib/world.js"></script><!--/LIBS-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="person" viewBox="0 0 40 44"><circle cx="20" cy="7" r="6.5"/><path d="M9 16h22l-3 14h-3l-1 14h-8l-1-14h-3z"/></symbol>
+  <symbol id="store" viewBox="0 0 64 64"><path d="M8 26h48v32H8z"/><path d="M4 26l6-16h44l6 16z"/><path d="M26 58V40h12v18"/></symbol>
+</svg>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage" aria-label="IBM 2005 seminar">
+
+  <!-- === 01 COVER === -->
+  <section class="slide cover active" data-hook="bands" aria-label="Bìa">
+    <div class="bands" data-src="assets/ibm.svg" data-w="760"></div>
+    <div class="ext stripes"></div>
+    <h1 class="rv d4">Gã khổng lồ và bài toán<br>cạnh tranh toàn cầu</h1>
+    <div class="meta rv d5"><b>Case study năm 2005</b>, Seminar Hệ thống thông tin doanh nghiệp, 12/2026</div>
+    <div class="year rv d6">2005</div>
+  </section>
+
+  <!-- === 02 BANGALORE: globe stops at India, then Wipro, then the US client === -->
+  <section class="slide globe" data-hook="globe" data-steps="4" data-auto="3100,3800,4700,5600" aria-label="Bangalore, Ấn Độ">
+    <svg class="g" viewBox="0 0 1920 1080"></svg>
+    <div class="pin"></div>
+    <div class="us">Chuỗi bán lẻ Mỹ</div>
+    <div class="city">Bangalore</div>
+    <div class="country">Ấn Độ</div>
+    <img class="wlogo logo s1" src="assets/wipro.svg" alt="Wipro">
+    <div class="line old s1">Viết code thuê</div>
+    <div class="line new s2">Tư vấn chiến lược</div>
+    <div class="for s3">cho một chuỗi bán lẻ lớn của Mỹ:</div>
+    <div class="qs">
+      <div class="q s4"><svg viewBox="0 0 120 120"><rect x="14" y="62" width="92" height="40" rx="4"/><rect x="30" y="20" width="44" height="32" rx="3"/><path d="M52 52v10M82 40h22v22"/><rect x="86" y="18" width="20" height="30" rx="4"/></svg>Quầy cố định hay cầm máy đi?</div>
+      <div class="q s4" style="transition-delay:.25s"><svg viewBox="0 0 120 120"><path d="M16 60L60 16h40v40L56 100z"/><circle cx="84" cy="34" r="7"/><path d="M44 62l14 14M52 54l14 14M60 46l14 14"/></svg>Hàng nào gắn thẻ điện tử?</div>
+      <div class="q s4" style="transition-delay:.5s"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="42"/><path d="M60 34v28l18 12"/><path d="M84 14l20 0M94 4v20"/></svg>Khuyến mãi chạy bao lâu?</div>
+    </div>
+  </section>
+
+  <!-- === 04 NIGHTMARE === -->
+  <section class="slide night" data-steps="1" data-hook="bigbands" aria-label="Cơn ác mộng của ai">
+    <div class="q">Cơn ác mộng của ai?</div>
+    <div class="big" data-src="assets/ibm.svg" data-w="900"></div>
+    <div class="sub s1">Công ty IT lớn nhất thế giới năm 2005</div>
+  </section>
+
+  <!-- === 05 GIANT === -->
+  <section class="slide giant" data-hook="crowd" aria-label="IBM">
+    <div class="sec">Công ty</div>
+    <div class="left">
+      <div class="tag rv">Big Blue</div>
+      <h2 class="rv d1">Công ty IT lớn nhất thế giới</h2>
+      <div class="n mono" data-to="320000">320.000</div>
+      <div class="nl rv d2">nhân viên</div>
+      <div class="rd rv d4"><b>5,7 tỷ USD</b> chi cho R&amp;D mỗi năm</div>
+      <div class="rd rv d5"><b>≈50%</b> doanh thu đến từ dịch vụ</div>
+    </div>
+    <div class="crowd"></div>
+    <div class="key rv d6">Mỗi hình người = 1.000 nhân viên</div>
+  </section>
+
+  <!-- === 06 PINCER === -->
+  <section class="slide pin2" data-steps="4" data-auto="500,1100,1700,2900" aria-label="Gọng kìm 3 phía">
+    <div class="sec">Vấn đề</div>
+    <div class="title rv">Gọng kìm<br>3 phía</div>
+    <div class="lede s4">Bị ép từ 3 phía,<br>cùng một lúc.</div>
+    <svg class="tri" viewBox="0 0 1920 1080">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#da1e28"/></marker></defs>
+      <polygon class="poly" points="1200,260 820,860 1580,860"/>
+      <g class="arw"><path d="M1200 330 L1200 470"/><path d="M900 820 L1040 720"/><path d="M1500 820 L1360 720"/></g>
+    </svg>
+    <img class="core logo" src="assets/ibm.svg" alt="IBM">
+    <div class="node n1 s1"><div class="logos"><img src="assets/wipro.svg" alt="Wipro" style="height:90px"><img src="assets/infosys.svg" alt="Infosys"><img src="assets/tcs.svg" alt="TCS" style="height:96px"></div><b>Đối thủ</b><span>chuyển từ gia công sang tư vấn</span></div>
+    <div class="node n2 s2"><svg class="ic" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><path d="M50 28c-3-4-8-5-12-4s-8 4-6 9 16 4 18 10-4 10-10 10-10-2-12-6M40 18v6M40 56v6"/></svg><b>Chi phí</b><span>&gt;80% nhân sự ở nước lương cao</span></div>
+    <div class="node n3 s3"><svg class="ic" viewBox="0 0 80 80"><path d="M8 16l20 22 14-12 30 34"/><path d="M58 60h14V46"/></svg><b>Phố Wall</b><span>Quý 1/2005 hụt kỳ vọng lợi nhuận</span></div>
+  </section>
+
+  <!-- === 07 STAIRS === -->
+  <section class="slide stairs" data-steps="2" data-auto="900,2000" aria-label="Đối thủ leo chuỗi giá trị">
+    <div class="sec">Đối thủ</div>
+    <div class="title rv">Leo lên chuỗi giá trị</div>
+    <div class="stp st1"><div class="lab">Gia công<small>viết code theo đặc tả</small></div></div>
+    <div class="stp st2"></div>
+    <div class="stp st3"><div class="lab" style="color:var(--blue)">Tư vấn<small>mảng lãi cao nhất của IBM</small></div></div>
+    <img class="ibm logo" src="assets/ibm.svg" alt="IBM">
+    <div class="crew"><img src="assets/wipro.svg" alt="Wipro" style="height:84px"><img src="assets/infosys.svg" alt="Infosys"><img class="tcs" src="assets/tcs.svg" alt="TCS"></div>
+    <div class="note s2">Wipro mới có 100 chuyên gia tư vấn bán lẻ, <em>“tính đến hiện tại”</em>.</div>
+  </section>
+
+  <!-- === 08 SCALE === -->
+  <section class="slide scale" data-hook="scale" aria-label="Chi phí">
+    <div class="sec">Chi phí</div>
+    <div class="title rv">Ai nặng gánh hơn?</div>
+    <svg class="sc" viewBox="0 0 1920 1080">
+      <path d="M960 930 L900 1010 H1020 Z" fill="#161616"/>
+      <g class="beam"><rect x="400" y="400" width="1120" height="14" rx="7" fill="#161616"/></g>
+      <circle cx="960" cy="407" r="16" fill="#0f62fe"/>
+      <rect x="954" y="407" width="12" height="523" fill="#161616"/>
+      <line class="sL" stroke="#161616" stroke-width="3"/><line class="sR" stroke="#161616" stroke-width="3"/>
+    </svg>
+    <div class="pan pL"><img src="assets/ibm.svg" alt="IBM"><div class="w">Hơn 80% nhân sự ở nước lương cao</div><div class="w">164.000 người hưởng lương hưu</div></div>
+    <div class="pan pR"><img src="assets/wipro.svg" alt="Wipro" style="height:110px"><div class="w lite">Nhân sự chủ yếu ở Ấn Độ, chi phí thấp</div></div>
+  </section>
+
+  <!-- === 09 GEARS === -->
+  <section class="slide gears" data-steps="2" data-auto="1000,1700" data-hook="gears" aria-label="Vấn đề HTTT">
+    <div class="sec">Vấn đề hệ thống thông tin</div>
+    <div class="title rv">Cả hệ thống được xây cho một thế giới chi phí cao</div>
+    <svg class="gw" viewBox="0 0 820 680"></svg>
+    <svg class="fork" viewBox="0 0 1920 1080"><path class="f1" d="M920 640 C1080 640,1120 470,1260 470"/><path class="f2" d="M920 680 C1080 680,1120 840,1260 840"/></svg>
+    <div class="end s1" style="top:390px"><div class="k">Trước mắt</div><div class="qq">Làm sao báo giá ngang Wipro?</div><span class="to">Giải pháp 1</span></div>
+    <div class="end s2" style="top:760px"><div class="k">Lâu dài</div><div class="qq">Giá đã ngang, lấy gì để khách vẫn chọn IBM?</div><span class="to">Giải pháp 2</span></div>
+  </section>
+
+  <!-- === 10 MAP === -->
+  <section class="slide map" data-steps="3" data-auto="700,1700,3100" data-hook="map" aria-label="Giải pháp 1">
+    <div class="sec">Giải pháp 1: chuỗi cung ứng dịch vụ</div>
+    <div class="title rv">Giữ người gần khách.<br>Dời việc viết code đi nơi rẻ.</div>
+    <svg class="m" viewBox="0 0 1920 1080"></svg>
+    <div class="badge b1"><b>−14.500</b><span>việc làm, chủ yếu ở châu Âu (4/2005)</span></div>
+    <div class="badge b2"><b>26.000</b><span>lập trình viên ở Ấn Độ, Brazil, TQ</span></div>
+    <div class="badge b3"><b>52.000+</b><span>nhân sự tại Ấn Độ (dự báo)</span></div>
+    <div class="src s3">52.000+ là dự báo của Goldman Sachs: ngang Wipro, hơn Infosys và TCS.</div>
+  </section>
+
+  <!-- === 11 SPEC === -->
+  <section class="slide spec" data-steps="1" data-auto="1000" aria-label="Spec thiếu">
+    <div class="sec">Giải pháp 1: cái giá phải trả</div>
+    <div class="title rv">Code đúng spec, nhưng spec thiếu.</div>
+    <div class="rows">
+      <div class="st" style="top:0"></div><div class="st" style="top:70px"></div><div class="st" style="top:140px"></div>
+      <div class="hole" style="top:210px"><span>quy tắc khuyến mãi chỉ một người biết</span></div>
+      <div class="st go" style="top:210px"></div>
+      <svg class="who" style="top:186px" viewBox="0 0 40 44"><use href="#person"/></svg>
+      <div class="st" style="top:280px"></div><div class="st" style="top:350px"></div><div class="st" style="top:420px"></div><div class="st" style="top:490px"></div>
+    </div>
+    <div class="side rv d3"><p>Chuyên gia lâu năm bị cắt trước khi kịp bàn giao.</p><p>Đội mới làm đúng từng dòng spec, nhưng quy tắc ấy chưa bao giờ được viết ra.</p></div>
+  </section>
+
+  <!-- === 12 ICEBERG === -->
+  <section class="slide ice" data-steps="1" data-auto="1100" aria-label="Tổng chi phí">
+    <div class="sec">Giải pháp 1: cái giá phải trả</div>
+    <div class="title rv">Thứ nhìn thấy chỉ là phần nổi</div>
+    <svg class="ib" viewBox="0 0 1920 1080">
+      <rect class="water" x="0" y="440" width="1920" height="640"/>
+      <path class="under" d="M1060 440 C960 520,900 640,920 780 C940 900,1060 1010,1220 1030 C1380 1010,1490 900,1500 760 C1510 620,1440 520,1350 440 Z"/>
+      <path class="top" d="M1070 440 L1130 340 L1190 270 L1240 310 L1300 370 L1340 440 Z"/>
+      <line class="wl" x1="0" y1="440" x2="1920" y2="440"/>
+    </svg>
+    <div class="lbl l1 rv d2">Giá viết code<small>thứ được đem ra so sánh</small></div>
+    <div class="lbl l2 s1">Bàn giao<br>Sửa lỗi<small>chi phí chìm khi việc bị chuyển đi</small></div>
+    <div class="total s1"><span>Thước đo đúng</span>Tổng chi phí dự án, không chỉ giá viết code</div>
+  </section>
+
+  <!-- === 13 PIE === -->
+  <section class="slide pie" data-steps="2" data-auto="600,1900" data-hook="pie" aria-label="Giải pháp 2">
+    <div class="sec">Giải pháp 2: cho đi công nghệ</div>
+    <div class="quote rv">“Làm cho chiếc bánh to hơn.”</div>
+    <div class="who rv d1">Sam Palmisano, CEO IBM</div>
+    <div class="cap s1">IBM cho đi phần mềm, bằng sáng chế, ý tưởng; đầu tư mạnh vào mã nguồn mở.</div>
+    <svg class="pc" viewBox="0 0 1920 1080">
+      <defs><pattern id="pstripe" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="11" fill="#0f62fe"/><rect y="11" width="20" height="9" fill="#d6e4ff"/></pattern></defs>
+      <g class="disc"></g>
+    </svg>
+    <div class="money"><div class="mono" data-to="150" data-delay="1900">150</div><div class="u">triệu USD mỗi năm</div><div class="c">giá trị IBM cho đi (Fortune ước tính)</div></div>
+    <div class="gift" data-a="-144"><img src="assets/linux.svg" alt="Linux"></div>
+    <div class="gift" data-a="-72"><img src="assets/firefox.svg" alt="Firefox"></div>
+    <div class="gift" data-a="0"><img src="assets/apache.svg" alt="Apache"></div>
+    <div class="gift" data-a="72"><img src="assets/sony.svg" alt="Sony"></div>
+    <div class="gift" data-a="144"><img src="assets/toshiba.svg" alt="Toshiba"></div>
+  </section>
+
+  <!-- === 14 STORES === -->
+  <section class="slide stores" data-steps="2" data-auto="900,2500" data-hook="stores" aria-label="Hai bước">
+    <div class="sec">Giải pháp 2: cách kiếm tiền</div>
+    <div class="title rv">1 cửa hàng miễn phí,<br>hàng trăm cửa hàng có phí</div>
+    <div class="one rv d2"><svg viewBox="0 0 64 64"><use href="#store"/></svg><div class="t">Bước 1: thử miễn phí<span>công cụ IBM cho đi</span></div></div>
+    <div class="grid"></div>
+    <div class="gl s1">Bước 2: triển khai có phí<span>IBM bán tích hợp, triển khai, tư vấn</span></div>
+    <div class="vs"><img src="assets/ibm.svg" alt="IBM" class="s1"><b>vs</b><img class="w" src="assets/wipro.svg" alt="Wipro" style="height:100px"></div>
+    <div class="edge s2">Con dao hai lưỡi: công cụ miễn phí, Wipro cũng dùng được để chào giá.</div>
+  </section>
+
+  <!-- === 15 LESSONS === -->
+  <section class="slide les" data-steps="3" data-auto="400,1000,1600" aria-label="Bài học">
+    <div class="sec">Bài học</div>
+    <div class="title rv">Ba bài học</div>
+    <div class="list">
+      <div class="item s1"><svg viewBox="0 0 150 150"><circle cx="38" cy="38" r="14"/><path d="M18 120V76c0-10 8-16 20-16s20 6 20 16"/><circle cx="112" cy="38" r="14"/><path d="M92 76c0-10 8-16 20-16s20 6 20 16v44"/><rect x="58" y="70" width="34" height="42" rx="3" fill="#d6e4ff"/><path d="M66 84h18M66 96h12"/></svg><div><div class="t">Hiểu việc trước khi chuyển việc đi</div><div class="c">Tri thức ngầm không nằm trong spec.</div></div></div>
+      <div class="item s2"><svg viewBox="0 0 150 150"><rect x="22" y="60" width="106" height="70" rx="4"/><path d="M14 44h122v18H14zM75 44v86"/><path d="M75 44c-10-22-36-22-30-4M75 44c10-22 36-22 30-4"/></svg><div><div class="t">Cho đi, nhưng biết khách trả tiền cho phần nào</div><div class="c">Thứ IBM cho đi, đối thủ cũng dùng được.</div></div></div>
+      <div class="item s3"><svg viewBox="0 0 150 150"><path d="M20 120V70c0-30 24-48 54-48h40"/><path d="M98 6l20 16-20 16"/><path d="M60 120h70" stroke-dasharray="8 8"/></svg><div><div class="t">Lý do khách thuê mình sẽ thay đổi</div><div class="c">Hôm qua là viết code rẻ, hôm nay là hiểu nghiệp vụ.</div></div></div>
+    </div>
+  </section>
+
+  <!-- === 16 END === -->
+  <section class="slide end" data-hook="bands" aria-label="Kết">
+    <div class="bands" data-src="assets/ibm.svg" data-w="560"></div>
+    <div class="ext stripes"></div>
+    <h1 class="rv d3">Cảm ơn</h1>
+    <p class="q rv d4">“Công nghệ chỉ có giá trị khi biến thành kết quả mà khách hàng đo được.”</p>
+    <div class="qa rv d5">Hỏi đáp</div>
+  </section>
+
+</main>
+<div class="deck-controls" id="deckCounter" aria-live="polite"></div>
+<div class="progress" id="progress"></div>
+</div>
+<script>
+const STATIC = /static|all/.test(location.search);
+if (STATIC) document.documentElement.classList.add('static');
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const RAF = /tick/.test(location.search) ? (f => setTimeout(() => f(performance.now()), 16)) : requestAnimationFrame.bind(window);
+function tween(dur, fn, done){ if (STATIC){ fn(1); done&&done(); return; } const t0=performance.now();
+  (function f(now){ const p=Math.min(1,Math.max(0,(now-t0)/dur)); fn(ease(p)); if(p<1) RAF(f); else done&&done(); })(t0); }
+
+/* === IBM LOGO AS 8 BANDS (bar 27.932, period 53.39 in a 1075x401.15 viewBox) === */
+function buildBands(box, cls){
+  const w=+box.dataset.w, s=w/1075, h=401.15*s;
+  for(let i=0;i<8;i++){ const b=document.createElement('div'); b.className='band';
+    b.style.top=(i*53.39*s)+'px'; b.style.height=(27.932*s+.5)+'px'; b.style.transitionDelay=(i*0.07)+'s';
+    b.innerHTML=`<img src="${box.dataset.src}" alt="${i?'':'IBM'}" style="top:${-i*53.39*s}px;width:${w}px;height:${h}px">`;
+    box.appendChild(b); }
+}
+$$('.bands,.big').forEach(buildBands);
+
+/* === HOOKS === */
+const hooks = {};
+const world = topojson.feature(WORLD, WORLD.objects.countries).features.filter(f => f.id !== '010');
+
+hooks.globe = { enter(s){
+  const tok = s._tok = {}; const svg=$('svg.g',s); s.classList.remove('arrived');
+  const C=[1430,450], proj=d3.geoOrthographic().scale(360).translate(C).clipAngle(90), path=d3.geoPath(proj);
+  const B=[77.59,12.97], FOCUS=[77.59,16], START=[200,24], US=[-93,41], grat=d3.geoGraticule10();
+  svg.innerHTML=`<path class="sphere"/><path class="grat"/>${world.map(f=>`<path class="land ${f.id==='356'?'in':''}"/>`).join('')}<path class="usarc" pathLength="1"/>`;
+  const sph=svg.children[0], gr=svg.children[1], lands=[...svg.querySelectorAll('.land')], arc=$('.usarc',svg), india=$('.land.in',svg);
+  arc.setAttribute('d','');
+  const draw=t=>{ proj.rotate([-(START[0]+(FOCUS[0]-START[0])*t), -(START[1]+(FOCUS[1]-START[1])*t)]);
+    sph.setAttribute('d',path({type:'Sphere'})); gr.setAttribute('d',path(grat));
+    lands.forEach((p,i)=>p.setAttribute('d',path(world[i])||'')); };
+  const arrive=()=>{ if(s._tok!==tok) return;
+    const pb=proj(B), pin=$('.pin',s); pin.style.left=pb[0]+'px'; pin.style.top=pb[1]+'px';
+    s.classList.add('arrived');
+    const ip=d3.geoInterpolate(B,US), pts=[]; for(let k=0;k<=80;k++) pts.push(ip(k/80));
+    const vis=pts.filter(p=>d3.geoDistance(p,FOCUS)<Math.PI/2-0.03);
+    arc.setAttribute('d',path({type:'LineString',coordinates:vis})||'');
+    const end=proj(vis[vis.length-1]), us=$('.us',s); us.style.left=end[0]+'px'; us.style.top=(end[1]-34)+'px'; };
+  draw(0);
+  if(STATIC){ draw(1); arrive(); return; }
+  setTimeout(()=>{ if(s._tok!==tok) return; tween(2600,t=>{ if(s._tok===tok) draw(t); },arrive); },300);
+}};
+
+hooks.crowd = { enter(s){
+  const c=$('.crowd',s); if(!c.children.length) c.innerHTML=Array.from({length:320},(_,i)=>`<svg viewBox="0 0 40 44" style="animation-delay:${((i%20)*0.035+Math.floor(i/20)*0.05).toFixed(2)}s"><use href="#person"/></svg>`).join('');
+}};
+
+hooks.scale = { enter(s){
+  const beam=$('.beam',s), L=$('.pL',s), R=$('.pR',s), sl=$('.sL',s), sr=$('.sR',s);
+  const set=(deg)=>{ beam.setAttribute('transform',`rotate(${deg} 960 407)`); const r=deg*Math.PI/180;
+    const ends=[[-540,0],[540,0]].map(([dx])=>[960+dx*Math.cos(r), 407+dx*Math.sin(r)]);
+    [[L,sl,ends[0]],[R,sr,ends[1]]].forEach(([pan,str,e])=>{ pan.style.left=e[0]+'px'; pan.style.top=(e[1]+90)+'px';
+      str.setAttribute('x1',e[0]); str.setAttribute('y1',e[1]); str.setAttribute('x2',e[0]); str.setAttribute('y2',e[1]+90); }); };
+  set(0); setTimeout(()=>tween(1600,t=>set(-11*t)), STATIC?0:600);
+}};
+
+hooks.gears = { enter(s){
+  const svg=$('svg.gw',s); if(svg.children.length) return;
+  const gear=(cx,cy,r,n,cls,label,rev)=>{ let d=''; const ro=r+22, ri=r;
+    for(let i=0;i<n;i++){ const a=i/n*2*Math.PI, w=Math.PI/n;
+      const pts=[[ri,a-w*.55],[ro,a-w*.3],[ro,a+w*.3],[ri,a+w*.55]].map(([rr,aa])=>[cx+rr*Math.cos(aa),cy+rr*Math.sin(aa)]);
+      d+=(i?'L':'M')+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L'); }
+    return `<g><path class="gear ${cls} spin ${rev?'rev':''}" d="${d}Z"/><circle cx="${cx}" cy="${cy}" r="${r*.32}" fill="#fff" stroke="#161616" stroke-width="4"/><text class="gl" x="${cx}" y="${cy+r+70}">${label}</text></g>`; };
+  svg.innerHTML=gear(190,250,130,12,'','Con người',0)+gear(450,250,110,10,'blue','Quy trình',1)+gear(660,250,105,10,'','Công nghệ',0);
+}};
+
+hooks.map = { enter(s){
+  const svg=$('svg.m',s); if(svg.children.length) return;
+  const proj=d3.geoNaturalEarth1().fitExtent([[100,330],[1820,1040]],{type:'FeatureCollection',features:world});
+  const path=d3.geoPath(proj);
+  const HI=['840','124','826','250','276','380','724','528','056','756','040','752','578','208','372','620','246'], LO=['356','076','156'];
+  svg.innerHTML=world.map(f=>`<path class="land ${HI.includes(f.id)?'hi':''} ${LO.includes(f.id)?'lo':''}" d="${path(f)}"/>`).join('');
+  const P=c=>proj(c), EU=P([9,49]), US=P([-97,39]), IN=P([78,21]), CN=P([104,33]), BR=P([-52,-10]);
+  const arc=(a,b,lift)=>{ const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2-lift; return `<path class="arc" d="M${a} Q${mx},${my} ${b}"/>`; };
+  svg.insertAdjacentHTML('beforeend', arc(EU,IN,160)+arc(EU,CN,200)+arc(US,BR,120)+arc(US,IN,380));
+  const put=(cls,p,dx,dy)=>{ const b=$(cls,s); b.style.left=(p[0]+dx)+'px'; b.style.top=(p[1]+dy)+'px'; };
+  put('.b1',EU,-60,-120); put('.b2',BR,0,90); put('.b3',IN,40,150);
+}};
+
+hooks.pie = { enter(s){
+  const g=$('.disc',s); const cx=1240, cy=640, r=250;
+  if(!g.children.length){ const sl=[[0,.3,'url(#pstripe)'],[.3,.55,'#c6ccd6'],[.55,.8,'#dde1e7'],[.8,1,'#eef0f3']];
+    g.innerHTML=sl.map(([a,b,f])=>{ const A=a*2*Math.PI-Math.PI/2, B=b*2*Math.PI-Math.PI/2, L=(b-a)>.5?1:0;
+      return `<path d="M${cx} ${cy}L${cx+r*Math.cos(A)} ${cy+r*Math.sin(A)}A${r} ${r} 0 ${L} 1 ${cx+r*Math.cos(B)} ${cy+r*Math.sin(B)}Z" fill="${f}" stroke="#fff" stroke-width="5"/>`; }).join('')
+      + `<text x="${cx+90}" y="${cy-60}" font-family="IBM Plex Sans" font-weight="700" font-size="46" fill="#161616" stroke="#fff" stroke-width="10" paint-order="stroke">IBM</text>`; }
+  $$('.gift',s).forEach(el=>{ const a=+el.dataset.a*Math.PI/180, R=400; const x=cx+R*Math.cos(a-Math.PI/2+Math.PI/2), y=cy+R*Math.sin(a-Math.PI/2+Math.PI/2);
+    const px=cx+R*Math.sin(a), py=cy-R*Math.cos(a); el.style.left=px+'px'; el.style.top=py+'px';
+    el.style.transform=`translate(${Math.sin(a)*600}px,${-Math.cos(a)*600}px)`; });
+}};
+
+hooks.stores = { enter(s){
+  const g=$('.grid',s); if(!g.children.length) g.innerHTML=Array.from({length:200},(_,i)=>`<svg viewBox="0 0 64 64" style="animation-delay:${(i*0.008).toFixed(3)}s"><use href="#store"/></svg>`).join('');
+}};
+
+/* === SLIDE CONTROLLER (fixed stage + click steps) === */
+class SlidePresentation {
+  constructor() {
+    this.slides = $$('.slide'); this.stage = $('#deckStage'); this.counter = $('#deckCounter'); this.bar = $('#progress');
+    let saved = 0; try { saved = +localStorage.getItem('ibm-deck2-pos') || 0; } catch (e) {}
+    const h = location.hash.match(/^#(\d+)$/); if (h) saved = +h[1] - 1;
+    this.i = 0; this.k = 0;
+    this.scale(); addEventListener('resize', () => this.scale());
+    this.keys(); this.touch(); this.wheel();
+    addEventListener('click', e => { if (e.target.closest('a,button')) return; this.next(); });
+    addEventListener('beforeprint', () => this.slides.forEach(s => { s.classList.add('visible','k1','k2','k3','k4','k5'); const n=s.dataset.hook; n && hooks[n] && hooks[n].enter(s); }));
+    this.show(saved, STATIC);
+  }
+  scale() { const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+    this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`; }
+  steps(s) { return s.dataset.auto ? 0 : +(s.dataset.steps || 0); }
+  applyK(s, k) { for (let j = 1; j <= 5; j++) s.classList.toggle('k' + j, j <= k); }
+  setK(s, k) { this.k = k; this.applyK(s, k); }
+  auto(s, all) { (this.timers || []).forEach(clearTimeout); this.timers = [];
+    if (!s.dataset.auto) return;
+    const ts = s.dataset.auto.split(',').map(Number);
+    if (all || STATIC) { this.applyK(s, ts.length); return; }
+    ts.forEach((t, j) => this.timers.push(setTimeout(() => this.applyK(s, j + 1), t))); }
+  next() { const s = this.slides[this.i]; if (this.k < this.steps(s)) this.setK(s, this.k + 1); else this.show(this.i + 1); }
+  prev() { const s = this.slides[this.i]; if (this.k > 0) this.setK(s, this.k - 1); else this.show(this.i - 1, true); }
+  keys() { addEventListener('keydown', e => {
+      if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); this.next(); }
+      if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); this.prev(); }
+      if (e.key === 'Home') this.show(0);
+      if (e.key === 'End') this.show(this.slides.length - 1);
+      if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }); }
+  touch() { let x0 = null;
+    addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) dx < 0 ? this.next() : this.prev(); }); }
+  wheel() { let lock = false;
+    addEventListener('wheel', e => { if (lock || Math.abs(e.deltaY) < 30) return; lock = true; setTimeout(() => lock = false, 700);
+      e.deltaY > 0 ? this.next() : this.prev(); }, { passive: true }); }
+  show(n, allSteps) {
+    this.i = Math.max(0, Math.min(n, this.slides.length - 1));
+    this.slides.forEach((s, j) => { s.classList.remove('visible'); s.classList.toggle('active', j === this.i); });
+    const s = this.slides[this.i]; void s.offsetWidth;
+    this.setK(s, allSteps ? this.steps(s) : 0);
+    this.auto(s, allSteps);
+    s.classList.add('visible');
+    const hk = s.dataset.hook; if (hk && hooks[hk]) hooks[hk].enter(s);
+    this.count(s);
+    this.counter.textContent = `${String(this.i + 1).padStart(2,'0')} / ${this.slides.length}`;
+    this.bar.style.width = ((this.i + 1) / this.slides.length * 100) + '%';
+    try { localStorage.setItem('ibm-deck2-pos', this.i); } catch (e) {}
+  }
+  count(s) { $$('[data-to]', s).forEach(el => { const to = +el.dataset.to, d = STATIC ? 0 : +(el.dataset.delay || 0);
+      if (d) el.textContent = '0';
+      setTimeout(() => tween(1500, t => el.textContent = Math.round(to * t).toLocaleString('de-DE')), d); }); }
+}
+new SlidePresentation();
+</script>
+</body>
+</html>
