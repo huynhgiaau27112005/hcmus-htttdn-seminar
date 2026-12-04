@@ -26,3 +26,8 @@
 - Less sparse: colored stairs, three-color pincer nodes, stat cards, colored gears, two-panel solution slide, tinted lesson cards, a measurable-results panel on the closing slide.
 - Content re-checked against the "Rút gọn" script: added the supermarket example slide and the "two solutions complement each other" slide; removed Sony, Toshiba and Apache (not in the script); kept the 2 opening questions the script names. Now 16 slides.
 - Polish: stairs crew no longer spills onto step 3; Wipro pan no longer overlaps the Phố Wall card; stamp moved below the gear labels.
+
+## v2 round 6
+- S3: nightmare title flickers in (red glitch + stripe jitter, 0.9s).
+- S5: header back to left; triangle stays centered with red banner.
+- S12: rebuilt as one causal flow: 150M given -> pie grows -> IBM slice = integration services; single takeaway line. Firefox chip dropped (not in script).

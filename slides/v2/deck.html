@@ -101,12 +101,28 @@
   /* === 03 NIGHTMARE === */
   .night .bg{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--b10) 0 26px,transparent 26px 50px)}
   .night .q{position:absolute;left:0;right:0;top:400px;text-align:center;font-size:170px;font-weight:700;letter-spacing:-6px;transition:all .5s var(--ease)}
+  .night .flash{position:absolute;inset:0;background:var(--red);opacity:0;pointer-events:none}
+  .visible.night .flash{animation:nmflash .8s steps(1) both}
+  .visible.night .bg{animation:nmbg .7s steps(1)}
+  .visible.night .q{animation:nm .9s linear both}
+  @keyframes nm{0%{opacity:0}
+    6%{opacity:1;color:var(--red);transform:translate(-10px,3px) skewX(-8deg);text-shadow:12px 0 rgba(218,30,40,.7),-12px 0 rgba(15,98,254,.5)}
+    10%{opacity:.05;transform:none}
+    16%{opacity:1;color:var(--ink);transform:translate(8px,-2px);text-shadow:-8px 0 var(--red)}
+    20%{opacity:.15}
+    27%{opacity:1;color:var(--red);transform:translate(-5px,0) skewX(5deg);text-shadow:10px 2px rgba(218,30,40,.6),-6px 0 #161616}
+    33%{opacity:.35;transform:translate(3px,1px)}
+    40%{opacity:1;color:var(--ink);transform:translate(-3px,0);text-shadow:6px 0 rgba(218,30,40,.6)}
+    48%{opacity:.6}
+    56%{opacity:1;transform:translate(2px,0);text-shadow:3px 0 rgba(218,30,40,.5)}
+    100%{opacity:1;color:var(--ink);transform:none;text-shadow:none}}
+  @keyframes nmflash{0%{opacity:0}6%{opacity:.14}10%{opacity:0}27%{opacity:.09}33%{opacity:0}48%{opacity:.05}56%{opacity:0}}
+  @keyframes nmbg{0%{background-position:0 0}10%{background-position:0 13px}20%{background-position:-8px 0}33%{background-position:0 25px}48%{background-position:6px 5px}60%{background-position:0 0}}
   .night.k1 .q{top:120px;font-size:72px;letter-spacing:-1px;color:var(--mute)}
   .night .big{left:510px;top:390px}
   .night .big .band{transform:translateX(-140%)}
   .night:not(.k1) .big .band{opacity:0}
   .night.k1 .big .band{transform:none;opacity:1}
-  .night .cap{position:absolute;left:0;right:0;top:800px;text-align:center;font-size:36px;color:var(--mute)}
 
   /* === 04 IBM === */
   .giant .tag{position:absolute;left:120px;top:110px;font-family:var(--mono);font-size:32px;color:var(--b60)}
@@ -125,14 +141,15 @@
   .visible.giant .crowd svg{animation:pop .3s var(--spring) forwards}
   .giant .key{position:absolute;left:950px;top:930px;font-size:24px;color:var(--mute)}
 
-  /* === 05 PINCER === */
-  .pin2 .lede{position:absolute;left:120px;top:300px;width:520px;font-size:34px;line-height:1.35;color:var(--red);font-weight:600}
-  .pin2 .poly{fill:url(#triFill);stroke:var(--ink);stroke-width:3;stroke-dasharray:12 10;transform-origin:1200px 710px;transition:all .45s var(--ease) .5s}
-  .visible.pin2 .poly{transform:scale(.74);stroke:var(--red);stroke-dasharray:none;fill:rgba(218,30,40,.08)}
+  /* === 05 PINCER (centered) === */
+  .pin2 .glow{position:absolute;left:660px;top:333px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(218,30,40,.16) 0,rgba(218,30,40,0) 65%);opacity:0;transform:scale(.6);transition:all .5s var(--ease) .6s}
+  .visible.pin2 .glow{opacity:1;transform:none}
+  .pin2 .poly{fill:url(#triFill);stroke:var(--ink);stroke-width:3;stroke-dasharray:12 10;transform-origin:960px 633px;transition:all .45s var(--ease) .5s}
+  .visible.pin2 .poly{transform:scale(.74);stroke:var(--red);stroke-width:5;stroke-dasharray:none;fill:rgba(218,30,40,.08)}
   .pin2 .arw{opacity:0;transition:opacity .3s .6s}
   .visible.pin2 .arw{opacity:1}
   .pin2 .arw path{stroke:var(--red);stroke-width:7;fill:none;marker-end:url(#ah)}
-  .pin2 .core{position:absolute;left:1075px;top:665px;width:250px}
+  .pin2 .core{position:absolute;left:810px;top:577px;width:300px}
   .visible.pin2 .core{animation:shake .35s .9s 2}
   @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
   .pin2 .node{position:absolute;transition:opacity .4s var(--ease),transform .45s var(--ease)}
@@ -140,16 +157,19 @@
   .pin2 .disc svg{width:64px;height:64px}
   .pin2 .node b{display:block;font-size:42px;font-weight:700}
   .pin2 .node span{display:block;font-size:26px;color:var(--mute);line-height:1.3;margin-top:4px}
-  .pin2 .n1{left:1200px;top:330px} .pin2 .n2{left:840px;top:900px} .pin2 .n3{left:1560px;top:900px}
+  .pin2 .n1{left:960px;top:300px} .pin2 .n2{left:620px;top:800px} .pin2 .n3{left:1300px;top:800px}
   .pin2 .n1 .disc{background:var(--purple)} .pin2 .n2 .disc{background:var(--red)} .pin2 .n3 .disc{background:var(--teal)}
-  .pin2 .n1 .txt{position:absolute;left:-300px;width:600px;top:-300px;text-align:center}
   .pin2 .n1 b{color:var(--purple)} .pin2 .n2 b{color:var(--red)} .pin2 .n3 b{color:var(--teal)}
-  .pin2 .n1 .logos{display:inline-flex;align-items:center;gap:24px;padding:12px 26px;border:3px solid var(--purple);background:#fff;margin-bottom:12px}
+  .pin2 .n1 .txt{position:absolute;left:100px;width:620px;top:-118px}
+  .pin2 .n1 .logos{display:inline-flex;align-items:center;gap:22px;padding:10px 22px;border:3px solid var(--purple);background:#fff;margin-bottom:10px}
   .pin2 .n1 .logos img{width:auto}
-  .pin2 .n2 .txt{position:absolute;right:80px;width:440px;top:-50px;text-align:right}
-  .pin2 .n3 .txt{position:absolute;left:80px;width:290px;top:-50px}
-  .visible.pin2 .n1{transform:translateY(45px)} .visible.pin2 .n2{transform:translate(70px,-45px)} .visible.pin2 .n3{transform:translate(-70px,-45px)}
+  .pin2 .n2 .txt{position:absolute;right:100px;width:440px;top:-50px;text-align:right}
+  .pin2 .n3 .txt{position:absolute;left:100px;width:440px;top:-50px}
+  .visible.pin2 .n1{transform:translateY(45px)} .visible.pin2 .n2{transform:translate(55px,-35px)} .visible.pin2 .n3{transform:translate(-55px,-35px)}
   .visible.pin2 .node{transition-delay:.1s,.5s}
+  .pin2 .lede{position:absolute;left:0;right:0;top:885px;text-align:center;opacity:0;transform:scale(1.25);transition:opacity .3s var(--ease) .8s,transform .35s var(--spring) .8s}
+  .pin2 .lede span{display:inline-block;background:var(--red);color:#fff;font-size:60px;font-weight:700;letter-spacing:-1px;padding:18px 56px;box-shadow:0 10px 0 #a2191f}
+  .visible.pin2 .lede{opacity:1;transform:none}
 
   /* === 06 STAIRS === */
   .stairs .note{position:absolute;left:120px;top:270px;width:980px;font-size:36px;line-height:1.35}
@@ -256,22 +276,34 @@
   .ice .meas b{display:block;font-size:46px;line-height:1.15;margin-top:8px}
   .ice .warn{left:120px;top:800px;width:740px;background:var(--red10);font-size:30px;color:var(--red);font-weight:600;line-height:1.3}
 
-  /* === 12 PIE === */
-  .pie .quote{position:absolute;left:120px;top:104px;font-size:80px;font-weight:700;letter-spacing:-2px;line-height:1.05}
-  .pie .who{position:absolute;left:124px;top:200px;font-size:28px;color:var(--mute)}
-  .pie .open{position:absolute;left:120px;top:300px;font-size:28px;background:var(--b60);color:#fff;padding:10px 18px;font-weight:600}
-  .pie .open i{font-family:var(--mono);font-style:normal}
-  .pie .money{position:absolute;left:120px;top:400px;width:620px}
-  .pie .money .mono{font-size:210px;color:var(--b60);letter-spacing:-10px}
-  .pie .money .u{font-size:44px;font-weight:700;margin-top:4px}
-  .pie .money .c{font-size:28px;color:var(--mute);margin-top:10px;line-height:1.35}
-  .pie .why{left:120px;top:830px;width:700px;background:var(--b10);font-size:30px;line-height:1.3;font-weight:600}
-  .pie .disc{transform-origin:1320px 640px;transform:scale(.55);transition:transform .6s var(--spring) .25s}
+  /* === 12 OPENNESS: give 150M -> pie grows -> IBM slice = services === */
+  .pie .say{position:absolute;left:120px;top:205px;font-size:32px;color:var(--mute)}
+  .pie .say b{color:var(--ink)}
+  .pie .give{position:absolute;left:120px;top:340px;width:560px}
+  .pie .give .k{font-size:28px;font-weight:600;color:var(--b60)}
+  .pie .give .mono{font-size:200px;color:var(--b60);letter-spacing:-10px;line-height:1}
+  .pie .give .u{font-size:44px;font-weight:700;margin-top:6px}
+  .pie .give .c{font-size:28px;color:var(--mute);margin-top:12px;line-height:1.35}
+  .pie .give .lx{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:28px;font-weight:600}
+  .pie .give .lx img{height:58px;width:auto}
+  .pie .flow path{fill:none;stroke:var(--b60);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;marker-end:url(#ahb);transition:stroke-dashoffset .35s var(--ease) .3s}
+  .visible.pie .flow path{stroke-dashoffset:0}
+  .pie .via{position:absolute;left:665px;top:500px;width:280px;text-align:center;font-size:24px;line-height:1.3;color:var(--mute)}
+  .pie .via b{color:var(--ink)}
+  .pie .disc{transform-origin:1200px 600px;transform:scale(.42);transition:transform .45s var(--spring) .45s}
   .visible.pie .disc{transform:scale(1)}
-  .pie .gift{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--b60);padding:10px 18px;font-size:28px;font-weight:700;color:var(--b70);white-space:nowrap;opacity:0;transition:all .45s var(--ease)}
-  .pie .gift img{height:56px;width:auto}
-  .pie .gift svg{width:44px;height:44px}
-  .visible.pie .gift{opacity:1}
+  .pie .slice{transition:transform .3s var(--ease) .85s}
+  .visible.pie .slice{transform:translate(22px,-26px)}
+  .pie .lead{fill:none;stroke:var(--b60);stroke-width:3;opacity:0;transition:opacity .3s .9s}
+  .visible.pie .lead{opacity:1}
+  .pie .mk{position:absolute;left:1200px;top:868px;transform:translateX(-50%);font-size:24px;color:var(--mute);white-space:nowrap}
+  .pie .earn{position:absolute;left:1500px;top:300px;width:330px}
+  .pie .earn b{display:block;font-size:40px;line-height:1.1;color:var(--b70)}
+  .pie .earn span{display:block;font-size:26px;line-height:1.35;color:var(--mute);margin-top:10px}
+  .visible.pie .earn{transition-delay:.9s}
+  .pie .take{position:absolute;left:120px;top:935px;font-size:40px;font-weight:700;letter-spacing:-.5px}
+  .pie .take em{font-style:normal;color:var(--b60)}
+  .visible.pie .take{transition-delay:1s}
 
   /* === 13 STORES === */
   .stores .vp{position:absolute;left:1300px;top:120px;width:520px;font-size:26px;line-height:1.3;background:var(--paper);padding:18px 24px}
@@ -375,11 +407,11 @@
   </section>
 
   <!-- === 03 NIGHTMARE (one click: reveal IBM) === -->
-  <section class="slide night" data-steps="1" aria-label="Cơn ác mộng của ai">
+  <section class="slide night" data-steps="1" aria-label="Cơn ác mộng">
     <div class="bg"></div>
-    <div class="q">Cơn ác mộng của ai?</div>
+    <div class="flash"></div>
+    <div class="q">Cơn ác mộng</div>
     <div class="bands big" data-src="assets/ibm.svg" data-w="900"></div>
-    <div class="cap c1">một phòng họp cách IBM nửa vòng Trái Đất</div>
   </section>
 
   <!-- === 04 IBM === -->
@@ -397,16 +429,17 @@
   <!-- === 05 PINCER === -->
   <section class="slide pin2" aria-label="Gọng kìm 3 phía">
     <div class="sec">Vấn đề</div>
-    <div class="title rv">Gọng kìm<br>3 phía</div>
-    <div class="lede s4">Bị ép từ 3 phía<br>cùng một lúc.</div>
+    <div class="title rv">Gọng kìm 3 phía</div>
+    <div class="glow"></div>
     <svg class="full" viewBox="0 0 1920 1080">
-      <polygon class="poly" points="1200,330 840,900 1560,900"/>
-      <g class="arw"><path d="M1200 420 L1200 560"/><path d="M930 850 L1060 770"/><path d="M1470 850 L1340 770"/></g>
+      <polygon class="poly" points="960,300 620,800 1300,800"/>
+      <g class="arw"><path d="M960 425 L960 540"/><path d="M745 735 L830 695"/><path d="M1175 735 L1090 695"/></g>
     </svg>
     <img class="core logo" src="assets/ibm.svg" alt="IBM">
     <div class="node n1 s1"><div class="txt"><div class="logos"><img src="assets/wipro.svg" alt="Wipro" style="height:84px"><img src="assets/infosys.svg" alt="Infosys" style="height:52px"><img src="assets/tcs.svg" alt="TCS" style="height:84px"></div><b>Đối thủ</b><span>từ gia công chuyển sang tư vấn</span></div><div class="disc"><svg class="ico" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="20" r="8"/><path d="M8 50c0-10 6-16 14-16s14 6 14 16M30 50c0-10 6-16 14-16s14 6 14 16"/></svg></div></div>
     <div class="node n2 s2"><div class="txt"><b>Chi phí</b><span>&gt;80% nhân sự ở nước lương cao</span></div><div class="disc"><svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M40 23c-2-3-6-4-9-3s-6 3-5 7 12 3 14 8-3 8-8 8-8-2-9-5M32 14v5M32 45v5"/></svg></div></div>
     <div class="node n3 s3"><div class="txt"><b>Phố Wall</b><span>Quý 1/2005 hụt kỳ vọng lợi nhuận</span></div><div class="disc"><svg class="ico" viewBox="0 0 64 64"><path d="M8 14l16 18 12-10 20 26"/><path d="M44 48h12V36"/></svg></div></div>
+    <div class="lede"><span>Bị ép từ 3 phía cùng một lúc</span></div>
   </section>
 
   <!-- === 06 STAIRS === -->
@@ -512,20 +545,21 @@
     <div class="card warn s4">Làm tốt đến đâu, giải pháp này cũng chỉ giúp IBM ngang giá, chưa giúp IBM thắng.</div>
   </section>
 
-  <!-- === 12 PIE === -->
+  <!-- === 12 OPENNESS === -->
   <section class="slide pie" data-hook="pie" aria-label="Giải pháp 2">
     <div class="sec">Giải pháp 2: chia sẻ công nghệ có chọn lọc</div>
-    <div class="quote rv">“Làm cho chiếc bánh to hơn.”</div>
-    <div class="who rv d1">Sam Palmisano, CEO IBM</div>
-    <div class="open rv d2">Chiến lược mở: <i>openness</i></div>
-    <div class="money"><div class="mono" data-to="150">150</div><div class="u">triệu USD mỗi năm</div><div class="c">phần mềm, bằng sáng chế, ý tưởng IBM cho đi</div></div>
-    <div class="card why s4">Công nghệ càng dễ tiếp cận, nhu cầu tích hợp và triển khai càng lớn.</div>
-    <svg class="full pc" viewBox="0 0 1920 1080"><g class="disc"></g></svg>
-    <div class="gift" data-a="-90"><svg class="ico" viewBox="0 0 44 44"><rect x="4" y="8" width="36" height="28" rx="3"/><path d="M14 18l-5 4 5 4M30 18l5 4-5 4"/></svg>Phần mềm</div>
-    <div class="gift" data-a="-18"><svg class="ico" viewBox="0 0 44 44"><path d="M10 4h18l8 8v28H10z"/><path d="M16 20h14M16 27h14M16 34h8"/></svg>Bằng sáng chế</div>
-    <div class="gift" data-a="54"><img src="assets/linux.svg" alt="Linux">Linux</div>
-    <div class="gift" data-a="126"><img src="assets/firefox.svg" alt="Firefox">Firefox</div>
-    <div class="gift" data-a="198"><svg class="ico" viewBox="0 0 44 44"><path d="M22 4a13 13 0 0 0-7 24v6h14v-6a13 13 0 0 0-7-24zM16 40h12"/></svg>Ý tưởng</div>
+    <div class="title rv">“Làm cho chiếc bánh to hơn.”</div>
+    <div class="give s1"><div class="k">Mỗi năm IBM cho đi</div><div class="mono" data-to="150">150</div><div class="u">triệu USD</div><div class="c">phần mềm, bằng sáng chế, ý tưởng</div><div class="lx"><img src="assets/linux.svg" alt="Linux">+ hỗ trợ mã nguồn mở</div></div>
+    <svg class="full" viewBox="0 0 1920 1080">
+      <defs><marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f62fe"/></marker></defs>
+      <g class="flow"><path pathLength="1" d="M700 600 L905 600"/></g>
+      <g class="disc"></g>
+      <path class="lead" d="M1395 395 L1480 330"/>
+    </svg>
+    <div class="via s2"><b>Dễ tiếp cận</b><br>nhiều doanh nghiệp dùng</div>
+    <div class="mk s3">Chiếc bánh: thị trường dùng công nghệ</div>
+    <div class="earn s4"><b>Tích hợp<br>&amp; triển khai</b><span>Nhu cầu bùng nổ theo thị trường. Phần IBM thu tiền.</span></div>
+    <div class="take s5">IBM không bán công cụ, mà bán <em>dịch vụ tích hợp</em> công cụ.</div>
   </section>
 
   <!-- === 13 STORES === -->
@@ -672,13 +706,12 @@ hooks.map = { enter(s){
 }};
 
 hooks.pie = { enter(s){
-  const g=$('.disc',s); const cx=1320, cy=640, r=230;
-  if(!g.children.length){ const sl=[[0,.3,'url(#pstripe)'],[.3,.55,'#a6c8ff'],[.55,.8,'#d0e2ff'],[.8,1,'#edf5ff']];
-    g.innerHTML=sl.map(([a,b,f])=>{ const A=a*2*Math.PI-Math.PI/2, B=b*2*Math.PI-Math.PI/2, L=(b-a)>.5?1:0;
-      return `<path d="M${cx} ${cy}L${cx+r*Math.cos(A)} ${cy+r*Math.sin(A)}A${r} ${r} 0 ${L} 1 ${cx+r*Math.cos(B)} ${cy+r*Math.sin(B)}Z" fill="${f}" stroke="#fff" stroke-width="5"/>`; }).join('')
-      + `<text x="${cx+60}" y="${cy-80}" font-family="IBM Plex Sans" font-weight="700" font-size="44" fill="#161616" stroke="#fff" stroke-width="10" paint-order="stroke">IBM</text>`; }
-  $$('.gift',s).forEach((el,i)=>{ const a=(+el.dataset.a)*Math.PI/180, R=380;
-    el.style.left=(cx+R*Math.cos(a))+'px'; el.style.top=(cy+R*Math.sin(a))+'px'; el.style.transitionDelay=(0.1+i*0.06)+'s'; });
+  const g=$('.disc',s); const cx=1200, cy=600, r=250;
+  if(!g.children.length){
+    const arc=(a,b,f,cls)=>{ const A=a*2*Math.PI-Math.PI/2, B=b*2*Math.PI-Math.PI/2, L=(b-a)>.5?1:0;
+      return `<path class="${cls||''}" d="M${cx} ${cy}L${cx+r*Math.cos(A)} ${cy+r*Math.sin(A)}A${r} ${r} 0 ${L} 1 ${cx+r*Math.cos(B)} ${cy+r*Math.sin(B)}Z" fill="${f}" stroke="#fff" stroke-width="5"/>`; };
+    g.innerHTML=[[.22,.47,'#a6c8ff'],[.47,.7,'#d0e2ff'],[.7,1,'#edf5ff']].map(([a,b,f])=>arc(a,b,f)).join('')
+      + `<g class="slice">${arc(0,.22,'url(#pstripe)')}<text x="${cx+70}" y="${cy-110}" font-family="IBM Plex Sans" font-weight="700" font-size="46" fill="#161616" stroke="#fff" stroke-width="10" paint-order="stroke">IBM</text></g>`; }
 }};
 
 hooks.stores = { enter(s){
