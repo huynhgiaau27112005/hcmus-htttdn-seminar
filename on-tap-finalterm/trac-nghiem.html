@@ -8,7 +8,15 @@
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--brand:#2f5bea;--brand-soft:#eaf0ff;--ok:#16a34a;--ok-soft:#e8f7ee;--bad:#dc2626;--bad-soft:#fdecec;--warn:#b45309;--warn-soft:#fff6e5}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-header{background:#1e2a5a;color:#fff;padding:18px 24px}
+header{background:#1e2a5a;color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px}
+header .ttl{flex:1;min-width:0}
+.switch{background:#fff;color:#1e2a5a;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:8px;white-space:nowrap}
+.switch:hover{background:#e0e7ff}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .info{flex:1;min-width:0}
+.top a.lt{color:var(--brand);font-weight:600;text-decoration:none;border:1px solid var(--brand);border-radius:8px;padding:6px 12px;font-size:14px}
+.top a.lt:hover{background:var(--brand-soft)}
+@media (max-width:860px){header{flex-wrap:wrap}}
 header h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;color:#c7d2fe;font-size:14px}
 .wrap{display:flex;gap:20px;max-width:1200px;margin:0 auto;padding:20px}
@@ -62,13 +70,16 @@ main{flex:1;min-width:0}
 </head>
 <body>
 <header>
+  <div class="ttl">
   <h1>Trắc nghiệm ôn thi – Hệ thống thông tin doanh nghiệp</h1>
   <p>Chọn đáp án rồi bấm “Chấm điểm”. Thứ tự đáp án được xáo mỗi lần làm, nên không học thuộc vị trí được. Câu có nhãn <span class="tag" style="margin:0">Vận dụng</span> là câu tình huống.</p>
+  </div>
+  <a class="switch" id="toLT" href="ly-thuyet.html">Xem lý thuyết →</a>
 </header>
 <div class="wrap">
   <nav id="nav"></nav>
   <main>
-    <div class="top"><h2 id="title"></h2><div class="meta" id="meta"></div></div>
+    <div class="top"><div class="info"><h2 id="title"></h2><div class="meta" id="meta"></div></div><a class="lt" id="ltLink" href="ly-thuyet.html">📖 Xem lý thuyết bài này</a></div>
     <div class="result" id="result"></div>
     <div id="qs"></div>
     <div class="bar">
@@ -105,7 +116,12 @@ function navBtn(s){
 }
 
 function open(id){
-  cur = SETS.find(s=>s.id===id);
+  cur = SETS.find(s=>s.id===id) || SETS[0];
+  id = cur.id;
+  history.replaceState(null,'','#'+id);
+  const lt=document.getElementById('ltLink');
+  if(cur.kind==='lesson'){lt.style.display='';lt.href='ly-thuyet.html#bai-'+(+id.slice(1)+1);document.getElementById('toLT').href=lt.href;}
+  else {lt.style.display='none';document.getElementById('toLT').href='ly-thuyet.html';}
   graded=false;
   order = cur.qs.map(q=>shuffle([0,1,2,3]));
   document.getElementById('title').textContent=cur.title;
@@ -190,7 +206,8 @@ function grade(){
 
 document.getElementById('grade').onclick=grade;
 document.getElementById('reset').onclick=()=>{ if(cur) open(cur.id); };
-buildNav(); open('L0');
+buildNav(); open(location.hash.slice(1)||'L0');
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(!cur||h!==cur.id) open(h);});
 </script>
 </body>
 </html>

@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết ôn thi HTTTDN</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--brand:#2f5bea;--brand-soft:#eaf0ff;--star:#b45309;--star-soft:#fff6e5;--warn:#c2410c;--warn-soft:#fff1ec;--ex:#0f766e;--ex-soft:#ecfdf8}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+header{background:#1e2a5a;color:#fff;padding:14px 24px;position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px}
+header .ttl{flex:1;min-width:0}
+header h1{margin:0;font-size:19px}
+header p{margin:2px 0 0;color:#c7d2fe;font-size:13px}
+.switch{background:#fff;color:#1e2a5a;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:8px;white-space:nowrap}
+.switch:hover{background:#e0e7ff}
+#progress{position:fixed;top:0;left:0;height:3px;background:#facc15;width:0;z-index:20}
+.wrap{display:flex;gap:24px;max-width:1240px;margin:0 auto;padding:20px}
+nav{width:280px;flex-shrink:0;position:sticky;top:110px;align-self:flex-start;max-height:calc(100vh - 125px);overflow:auto;font-size:14px}
+nav .search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:8px}
+nav a{display:block;text-decoration:none;color:var(--ink);border-radius:6px}
+nav a.t2{font-weight:600;padding:7px 10px;margin-top:6px}
+nav a.t3{color:var(--muted);padding:4px 10px 4px 22px;font-size:13px;display:none}
+nav a.t3.show{display:block}
+nav a:hover{background:#eceff7}
+nav a.active{background:var(--brand-soft);color:var(--brand)}
+main{flex:1;min-width:0}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-bottom:18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 26px 22px;margin-bottom:20px}
+.lesson h2{font-size:23px;margin:18px 0 10px;padding-bottom:10px;border-bottom:2px solid var(--brand-soft);color:#1e2a5a}
+.lesson h3{font-size:18px;margin:26px 0 8px;color:var(--brand)}
+.lesson p{margin:10px 0}
+.lesson ul,.lesson ol{padding-left:24px}
+.lesson li{margin:4px 0}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#eef1f8;text-align:left;font-weight:700}
+th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfd}
+tr:hover td{background:#f3f6ff}
+.example{background:var(--ex-soft);border-left:4px solid var(--ex);border-radius:8px;padding:10px 16px;margin:14px 0}
+.example p{margin:6px 0}
+.ex-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ex)}
+.star{background:var(--star-soft);border-radius:8px;padding:6px 12px}
+li.star{list-style-position:inside;margin-left:-20px}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:6px 12px}
+li.warn{list-style-position:inside;margin-left:-20px}
+.ic-star{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#f59e0b;color:#fff;font-size:12px;margin-right:4px;vertical-align:1px}
+.ic-warn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--warn);color:#fff;font-size:13px;font-weight:800;margin-right:4px;vertical-align:1px}
+abbr.g{text-decoration:underline dotted #94a3b8;text-underline-offset:3px;cursor:help}
+.lesson-foot{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);text-align:right}
+.btn{display:inline-block;border-radius:8px;padding:9px 18px;font-weight:600;text-decoration:none}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:#2449c4}
+#on-nhanh ol li{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}
+#totop{position:fixed;right:20px;bottom:20px;background:var(--brand);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15);display:none}
+mark{background:#fde68a;padding:0 2px;border-radius:3px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;position:static;max-height:280px}header{flex-wrap:wrap}.lesson{padding:4px 16px 18px}}
+@media print{header,nav,#totop,.lesson-foot,#progress{display:none}.wrap{display:block}.lesson{break-inside:auto;border:0}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <div class="ttl"><h1>Lý thuyết ôn thi – Hệ thống thông tin doanh nghiệp</h1>
+  <p>7 bài trọng tâm · rê chuột lên từ viết tắt có gạch chấm để xem tên đầy đủ</p></div>
+  <a class="switch" id="toQuiz" href="trac-nghiem.html">Làm trắc nghiệm →</a>
+</header>
+<div class="wrap">
+  <nav>
+    <input class="search" id="search" placeholder="Tìm trong bài (vd: cross-sell)…">
+    <div id="toc"><a class="t2" href="#viet-tat" data-id="viet-tat">Bảng từ viết tắt (tra nhanh khi quên)</a><a class="t2" href="#bai-1" data-id="bai-1">Bài 1. Hệ thống thông tin là gì?</a><a class="t3" href="#m1" data-id="m1" data-p="bai-1">1.1. Hệ thống (System)</a><a class="t3" href="#m2" data-id="m2" data-p="bai-1">1.2. Hệ thống thông tin làm 5 việc</a><a class="t3" href="#m3" data-id="m3" data-p="bai-1">1.3.  Năm nguồn lực của một IS</a><a class="t3" href="#m4" data-id="m4" data-p="bai-1">1.4.  Các loại hệ thống thông tin</a><a class="t3" href="#m5" data-id="m5" data-p="bai-1">1.5.  Đo thành công của IS: Efficiency và Effectiveness</a><a class="t2" href="#bai-2" data-id="bai-2">Bài 2. Bốn hệ thống &quot;xuyên phòng ban&quot;: CRM, ERP, SCM, ECS</a><a class="t3" href="#m6" data-id="m6" data-p="bai-2">Phân biệt nhanh 4 hệ thống</a><a class="t3" href="#m7" data-id="m7" data-p="bai-2">2.1. CRM: Customer Relationship Management</a><a class="t3" href="#m8" data-id="m8" data-p="bai-2">2.2. ERP: Enterprise Resource Planning</a><a class="t3" href="#m9" data-id="m9" data-p="bai-2">2.3. SCM: Supply Chain Management</a><a class="t3" href="#m10" data-id="m10" data-p="bai-2">2.4. ECS: Enterprise Collaboration System</a><a class="t2" href="#bai-3" data-id="bai-3">Bài 3. DSS: Decision Support System (Hệ hỗ trợ ra quyết định)</a><a class="t3" href="#m11" data-id="m11" data-p="bai-3">3.1. Ra quyết định</a><a class="t3" href="#m12" data-id="m12" data-p="bai-3">3.2.  Thông tin tốt phải có 3 chiều</a><a class="t3" href="#m13" data-id="m13" data-p="bai-3">3.3.  MIS và DSS: khác nhau chỗ nào?</a><a class="t3" href="#m14" data-id="m14" data-p="bai-3">3.4.  5 loại DSS</a><a class="t3" href="#m15" data-id="m15" data-p="bai-3">3.5. Tri thức và Hệ chuyên gia</a><a class="t2" href="#bai-4" data-id="bai-4">Bài 4. BI: Business Intelligence (Trí tuệ kinh doanh)</a><a class="t3" href="#m16" data-id="m16" data-p="bai-4">4.1. BI là gì? Hiểu bằng ví dụ trước</a><a class="t3" href="#m17" data-id="m17" data-p="bai-4">4.2. Vì sao cần Data Warehouse (kho dữ liệu)?</a><a class="t3" href="#m18" data-id="m18" data-p="bai-4">4.3.  OLTP và BI: hai thế giới khác nhau</a><a class="t3" href="#m19" data-id="m19" data-p="bai-4">4.4.  Sáu tình huống: OLTP gặp khó thì BI xử lý thế nào?</a><a class="t3" href="#m20" data-id="m20" data-p="bai-4">4.5.  Cấu tạo của BI</a><a class="t2" href="#bai-5" data-id="bai-5">Bài 5. Recommender System (Hệ thống gợi ý)</a><a class="t3" href="#m21" data-id="m21" data-p="bai-5">5.1. Là gì và để làm gì?</a><a class="t3" href="#m22" data-id="m22" data-p="bai-5">5.2.  Các phương pháp gợi ý</a><a class="t3" href="#m23" data-id="m23" data-p="bai-5">5.3. Khó khăn và cách khắc phục</a><a class="t3" href="#m24" data-id="m24" data-p="bai-5">5.4.  Đánh giá RS</a><a class="t2" href="#bai-6" data-id="bai-6">Bài 6. Mô hình hoá nghiệp vụ (Business Modeling)</a><a class="t3" href="#m25" data-id="m25" data-p="bai-6">6.1. Lịch sử và phương pháp</a><a class="t3" href="#m26" data-id="m26" data-p="bai-6">6.2.  DFD: Data Flow Diagram (Sơ đồ luồng dữ liệu)</a><a class="t3" href="#m27" data-id="m27" data-p="bai-6">6.3.  7 quy tắc phân rã (T1–T7)</a><a class="t3" href="#m28" data-id="m28" data-p="bai-6">6.4. Thiết kế xử lý (Structured Design)</a><a class="t2" href="#bai-7" data-id="bai-7">Bài 7. Đặc tả xử lý và Thiết kế CSDL</a><a class="t2" href="#phu-luc" data-id="phu-luc">Phụ lục: chủ đề có trong đề cương nhưng chưa có slide</a><a class="t2" href="#on-nhanh" data-id="on-nhanh">20 câu &quot;nhớ là ăn điểm&quot; (đọc lại trước giờ thi)</a></div>
+  </nav>
+  <main id="content">
+    <div class="intro"><p><b>Cách đọc:</b> mỗi khái niệm có (1) tên đầy đủ, (2) giải thích một câu, (3) ví dụ đời thường. Nguồn: các slide trên Moodle (IS foundation, ERP &amp; CRM, DSS, BI, Recommender System, Modeling, Đặc tả xử lí).</p>
+      <div class="legend"><span><span class="ic-star">★</span> Hay ra đề</span><span><span class="ic-warn">!</span> Dễ nhầm</span><span style="color:var(--ex);font-weight:600">▌Ví dụ đời thường</span></div>
+    </div>
+    
+</section><section class="lesson" id="viet-tat"><h2>Bảng từ viết tắt (tra nhanh khi quên)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên đầy đủ</th>
+<th>Nghĩa tiếng Việt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IS / HTTT</td>
+<td>Information System</td>
+<td>Hệ thống thông tin</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>Information Technology</td>
+<td>Công nghệ thông tin</td>
+</tr>
+<tr>
+<td>CBIS</td>
+<td>Computer-Based Information System</td>
+<td>HTTT dựa trên máy tính</td>
+</tr>
+<tr>
+<td>TPS</td>
+<td>Transaction Processing System</td>
+<td>Hệ xử lý giao dịch</td>
+</tr>
+<tr>
+<td>PCS</td>
+<td>Process Control System</td>
+<td>Hệ điều khiển quá trình</td>
+</tr>
+<tr>
+<td>ECS</td>
+<td>Enterprise Collaboration System</td>
+<td>Hệ cộng tác doanh nghiệp</td>
+</tr>
+<tr>
+<td>MIS</td>
+<td>Management Information System</td>
+<td>Hệ thông tin quản lý</td>
+</tr>
+<tr>
+<td>DSS</td>
+<td>Decision Support System</td>
+<td>Hệ hỗ trợ ra quyết định</td>
+</tr>
+<tr>
+<td>EIS</td>
+<td>Executive Information System</td>
+<td>Hệ thông tin cho lãnh đạo</td>
+</tr>
+<tr>
+<td>ES</td>
+<td>Expert System</td>
+<td>Hệ chuyên gia</td>
+</tr>
+<tr>
+<td>KMS</td>
+<td>Knowledge Management System</td>
+<td>Hệ quản lý tri thức</td>
+</tr>
+<tr>
+<td>KBIS</td>
+<td>Knowledge-Based Information System</td>
+<td>HTTT dựa trên tri thức</td>
+</tr>
+<tr>
+<td>CRM</td>
+<td>Customer Relationship Management</td>
+<td>Quản lý quan hệ khách hàng</td>
+</tr>
+<tr>
+<td>ERP</td>
+<td>Enterprise Resource Planning</td>
+<td>Hoạch định nguồn lực doanh nghiệp</td>
+</tr>
+<tr>
+<td>SCM</td>
+<td>Supply Chain Management</td>
+<td>Quản lý chuỗi cung ứng</td>
+</tr>
+<tr>
+<td>BI</td>
+<td>Business Intelligence</td>
+<td>Trí tuệ kinh doanh</td>
+</tr>
+<tr>
+<td>DW</td>
+<td>Data Warehouse</td>
+<td>Kho dữ liệu</td>
+</tr>
+<tr>
+<td>ETL</td>
+<td>Extract – Transform – Load</td>
+<td>Trích xuất – Biến đổi – Nạp</td>
+</tr>
+<tr>
+<td>OLTP</td>
+<td>Online Transaction Processing</td>
+<td>Xử lý giao dịch trực tuyến</td>
+</tr>
+<tr>
+<td>OLAP</td>
+<td>Online Analytical Processing</td>
+<td>Xử lý phân tích trực tuyến</td>
+</tr>
+<tr>
+<td>KPI</td>
+<td>Key Performance Indicator</td>
+<td>Chỉ số hiệu suất chính</td>
+</tr>
+<tr>
+<td>BPM</td>
+<td>Business Performance Management</td>
+<td>Quản lý hiệu suất kinh doanh</td>
+</tr>
+<tr>
+<td>SCD</td>
+<td>Slowly Changing Dimension</td>
+<td>Chiều thay đổi chậm</td>
+</tr>
+<tr>
+<td>RS</td>
+<td>Recommender System</td>
+<td>Hệ thống gợi ý</td>
+</tr>
+<tr>
+<td>CF</td>
+<td>Collaborative Filtering</td>
+<td>Lọc cộng tác</td>
+</tr>
+<tr>
+<td>MF</td>
+<td>Matrix Factorization</td>
+<td>Phân rã ma trận</td>
+</tr>
+<tr>
+<td>NDCG</td>
+<td>Normalized Discounted Cumulative Gain</td>
+<td>(một độ đo xếp hạng)</td>
+</tr>
+<tr>
+<td>DFD</td>
+<td>Data Flow Diagram</td>
+<td>Sơ đồ luồng dữ liệu</td>
+</tr>
+<tr>
+<td>SA / SD</td>
+<td>Structured Analysis / Structured Design</td>
+<td>Phân tích / Thiết kế có cấu trúc</td>
+</tr>
+<tr>
+<td>SRS</td>
+<td>Software Requirements Specification</td>
+<td>Tài liệu đặc tả yêu cầu phần mềm</td>
+</tr>
+<tr>
+<td>ERD</td>
+<td>Entity Relationship Diagram</td>
+<td>Sơ đồ thực thể – kết hợp</td>
+</tr>
+<tr>
+<td>UML</td>
+<td>Unified Modeling Language</td>
+<td>Ngôn ngữ mô hình hoá thống nhất</td>
+</tr>
+<tr>
+<td>BPMN</td>
+<td>Business Process Model and Notation</td>
+<td>Ký hiệu mô hình quy trình nghiệp vụ</td>
+</tr>
+<tr>
+<td>NLP</td>
+<td>Natural Language Processing</td>
+<td>Xử lý ngôn ngữ tự nhiên</td>
+</tr>
+<tr>
+<td>AHP</td>
+<td>Analytic Hierarchy Process</td>
+<td>Phân tích thứ bậc</td>
+</tr>
+</tbody>
+</table></div>
+
+</section><section class="lesson" id="bai-1"><h2>Bài 1. Hệ thống thông tin là gì?</h2>
+<h3 id="m1">1.1. Hệ thống (System)</h3>
+<p><strong>Hệ thống</strong> là một nhóm thành phần liên kết với nhau, có <strong>ranh giới</strong> rõ và cùng làm việc vì <strong>một mục tiêu</strong>.</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🧋 <strong>Ví dụ quán trà sữa:</strong> nguyên liệu (sữa, trà, trân châu) đi vào → nhân viên pha chế → ra ly trà sữa. Cả quán là một hệ thống.</p>
+</div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> Mọi hệ thống đều có <strong>3 chức năng:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Chức năng</th>
+<th>Nghĩa</th>
+<th>Ở quán trà sữa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong> (đầu vào)</td>
+<td>Thu nhận thứ cần xử lý</td>
+<td>Nhập sữa, trà, đơn gọi món</td>
+</tr>
+<tr>
+<td><strong>Processing</strong> (xử lý)</td>
+<td>Biến đổi đầu vào</td>
+<td>Pha chế</td>
+</tr>
+<tr>
+<td><strong>Output</strong> (đầu ra)</td>
+<td>Đưa kết quả tới nơi cần</td>
+<td>Đưa ly trà sữa cho khách</td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Cybernetic system</strong> (hệ thống tự điều chỉnh) là hệ thống có thêm 2 thứ:</p>
+<ul>
+<li><strong>Feedback</strong> (phản hồi): dữ liệu cho biết hệ thống đang chạy tốt hay dở.</li>
+<li><strong>Control</strong> (kiểm soát): xem phản hồi rồi điều chỉnh để đi đúng mục tiêu.</li>
+</ul>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🌡️ <strong>Ví dụ máy lạnh:</strong> cảm biến đo nhiệt độ phòng (feedback) → thấy nóng hơn 25°C thì tăng công suất (control). Ở quán trà sữa: khách chê ngọt (feedback) thì quán giảm đường (control).</p>
+</div>
+<h3 id="m2">1.2. Hệ thống thông tin làm 5 việc</h3>
+<ol>
+<li><strong>Input</strong>: nhập dữ liệu (thu ngân bấm đơn).</li>
+<li><strong>Processing</strong>: tính, so sánh, sắp xếp, phân loại, tổng hợp (máy tính tổng tiền).</li>
+<li><strong>Output</strong>: in hoá đơn, báo cáo, biểu đồ.</li>
+<li><strong>Storage</strong>: lưu vào cơ sở dữ liệu.</li>
+<li><strong>Control</strong>: theo dõi hệ thống có chạy đúng không.</li>
+</ol>
+<h3 id="m3">1.3. <span class="ic-star" title="Hay ra đề">★</span> Năm nguồn lực của một IS</h3>
+<p>Mẹo nhớ: <strong>"Người – Máy – Phần mềm – Dữ liệu – Mạng"</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Nguồn lực</th>
+<th>Gồm gì</th>
+<th>Ví dụ ở quán trà sữa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>People</strong> (con người)</td>
+<td><strong>End users</strong> (người dùng) và <strong>IS specialists</strong> (người làm, vận hành hệ thống)</td>
+<td>Thu ngân là end user; anh IT cài phần mềm là IS specialist</td>
+</tr>
+<tr>
+<td><strong>Hardware</strong> (phần cứng)</td>
+<td>Máy móc, thiết bị</td>
+<td>Máy tính tiền, máy in bill</td>
+</tr>
+<tr>
+<td><strong>Software</strong> (phần mềm)</td>
+<td>Chương trình + <strong>procedures</strong> (hướng dẫn quy trình cho người)</td>
+<td>App KiotViet; tờ hướng dẫn cách bấm đơn</td>
+</tr>
+<tr>
+<td><strong>Data</strong> (dữ liệu)</td>
+<td>Dữ liệu giao dịch, cơ sở dữ liệu</td>
+<td>Danh sách đơn hàng, menu</td>
+</tr>
+<tr>
+<td><strong>Network</strong> (mạng)</td>
+<td>Internet, intranet, extranet</td>
+<td>Wifi để gửi đơn lên server</td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> <strong>"Procedures" thuộc Software</strong>, không thuộc People.</p>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> <strong>IS ≠ IT.</strong></p>
+<ul>
+<li><strong>IT</strong> chỉ là phần công nghệ: máy, phần mềm, mạng.</li>
+<li><strong>IS</strong> là toàn bộ hệ thống, gồm cả con người và quy trình. Về lý thuyết, IS có thể chạy hoàn toàn trên giấy (sổ ghi chép bán hàng thời xưa vẫn là một IS). Môn này học <strong>CBIS</strong>, tức IS chạy bằng máy tính.</li>
+</ul>
+<p><strong>E-business và E-commerce</strong></p>
+<ul>
+<li><strong>E-business</strong> (kinh doanh điện tử) dùng Internet cho mọi hoạt động: quy trình nội bộ, cộng tác, mua bán.</li>
+<li><strong>E-commerce</strong> (thương mại điện tử) chỉ là phần <strong>mua bán</strong> qua mạng, nằm bên trong e-business.</li>
+</ul>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🛒 Shopee bán hàng online là e-commerce. Shopee dùng Slack để nhân viên làm việc với nhau, dùng hệ thống online để làm việc với người bán: phần này thuộc e-business.</p>
+</div>
+<h3 id="m4">1.4. <span class="ic-star" title="Hay ra đề">★</span> Các loại hệ thống thông tin</h3>
+<p>Chia làm 2 nhóm lớn: nhóm <strong>giúp vận hành hằng ngày</strong> và nhóm <strong>giúp quản lý ra quyết định</strong>.</p>
+<p><strong>Nhóm A: Operations Support Systems (hỗ trợ tác nghiệp)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Tên đầy đủ</th>
+<th>Làm gì</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TPS</strong></td>
+<td>Transaction Processing System</td>
+<td>Ghi nhận giao dịch</td>
+<td>Máy tính tiền ở Circle K, phần mềm kế toán</td>
+</tr>
+<tr>
+<td><strong>PCS</strong></td>
+<td>Process Control System</td>
+<td>Điều khiển máy móc, quá trình <strong>vật lý</strong></td>
+<td>Cảm biến ở nhà máy lọc dầu tự chỉnh nhiệt độ</td>
+</tr>
+<tr>
+<td><strong>ECS</strong></td>
+<td>Enterprise Collaboration System</td>
+<td>Giúp nhóm làm việc chung</td>
+<td>Email, Zoom, Teams</td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Hai cách xử lý giao dịch:</strong></p>
+<ul>
+<li><strong>Batch</strong> (theo lô): gom lại rồi xử lý một lần. Ví dụ: ngân hàng gom séc cả ngày, xử lý vào ban đêm; công ty tính lương cuối tháng.</li>
+<li><strong>Online</strong> (trực tuyến, tức thì): xử lý ngay. Ví dụ: rút tiền ATM, quẹt thẻ thanh toán.</li>
+</ul>
+<p><strong>Nhóm B: Management Support Systems (hỗ trợ quản lý)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Tên đầy đủ</th>
+<th>Làm gì</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MIS</strong></td>
+<td>Management Information System</td>
+<td><strong>Báo cáo định sẵn</strong>, định kỳ cho quản lý</td>
+<td>Báo cáo doanh số mỗi sáng gửi trưởng cửa hàng</td>
+</tr>
+<tr>
+<td><strong>DSS</strong></td>
+<td>Decision Support System</td>
+<td>Cho phép <strong>hỏi – đáp, thử kịch bản</strong></td>
+<td>"Nếu chuyển 30% ngân sách quảng cáo sang TikTok thì doanh thu ra sao?"</td>
+</tr>
+<tr>
+<td><strong>EIS</strong></td>
+<td>Executive Information System</td>
+<td>Thông tin <strong>then chốt</strong> cho lãnh đạo cấp cao</td>
+<td>Màn hình của CEO xem đối thủ đang làm gì</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nhóm C: Loại khác</strong></p>
+<ul>
+<li><strong>Expert System</strong> (hệ chuyên gia): khuyên như một chuyên gia. Ví dụ: hệ thống tư vấn có nên duyệt khoản vay không.</li>
+<li><strong>KMS</strong> (Knowledge Management System): lưu và chia sẻ kinh nghiệm, tri thức. Ví dụ: trang intranet công ty chứa "best practices".</li>
+</ul>
+<p><strong>Phân loại theo phạm vi:</strong></p>
+<ul>
+<li><strong>Functional</strong> (theo chức năng): phục vụ một phòng ban, như phần mềm kế toán.</li>
+<li><strong>Strategic</strong> (chiến lược): tạo <strong>lợi thế cạnh tranh</strong>. Ví dụ: tính năng theo dõi đơn hàng realtime của Giao Hàng Nhanh giúp hút khách.</li>
+<li><strong>Cross-functional</strong> (liên chức năng): phục vụ nhiều phòng ban cùng lúc, như ERP.</li>
+</ul>
+<h3 id="m5">1.5. <span class="ic-star" title="Hay ra đề">★</span> Đo thành công của IS: Efficiency và Effectiveness</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Efficiency (hiệu suất)</th>
+<th>Effectiveness (hiệu quả)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Câu hỏi</td>
+<td>Có <strong>làm đúng cách</strong> không?</td>
+<td>Có <strong>làm đúng việc</strong> không?</td>
+</tr>
+<tr>
+<td>Đo bằng</td>
+<td>Tiết kiệm chi phí, thời gian, tài nguyên</td>
+<td>Hỗ trợ chiến lược, tăng giá trị cho khách</td>
+</tr>
+<tr>
+<td>Ví dụ</td>
+<td>Máy tính tiền mới in bill nhanh gấp đôi</td>
+<td>App mới giúp khách đặt trước, quán tăng 20% doanh thu</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="lesson-foot"><a class="btn primary" href="trac-nghiem.html#L0">Làm trắc nghiệm Bài 1 →</a></div></section><section class="lesson" id="bai-2"><h2>Bài 2. Bốn hệ thống "xuyên phòng ban": CRM, ERP, SCM, ECS</h2>
+<p><strong>Cross-functional enterprise system</strong> (hệ thống liên chức năng) phá bỏ "bức tường" giữa các phòng ban để dữ liệu chạy thông suốt.</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🏢 <strong>Vì sao cần:</strong> nếu phòng Bán hàng dùng Excel, phòng Kho dùng sổ tay, phòng Kế toán dùng MISA, thì khách đặt 100 thùng hàng mà không ai biết kho còn hàng không. Hệ thống liên chức năng nối các phòng lại.</p>
+</div>
+<h3 id="m6"><span class="ic-star" title="Hay ra đề">★</span> Phân biệt nhanh 4 hệ thống</h3>
+<p>Hãy tưởng tượng <strong>Vinamilk</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Hệ thống</th>
+<th>Tên đầy đủ</th>
+<th>Nhìn về đâu</th>
+<th>Ví dụ ở Vinamilk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CRM</strong></td>
+<td>Customer Relationship Management</td>
+<td><strong>Khách hàng</strong> (bên ngoài, phía trước)</td>
+<td>Lưu thông tin đại lý, chăm sóc khách, chạy khuyến mãi</td>
+</tr>
+<tr>
+<td><strong>ERP</strong></td>
+<td>Enterprise Resource Planning</td>
+<td><strong>Bên trong</strong> công ty</td>
+<td>Sản xuất, kho, kế toán, nhân sự dùng chung một hệ thống</td>
+</tr>
+<tr>
+<td><strong>SCM</strong></td>
+<td>Supply Chain Management</td>
+<td><strong>Đối tác</strong> (nhà cung cấp → nhà phân phối)</td>
+<td>Phối hợp với trang trại bò sữa, nhà cung cấp bao bì, nhà vận chuyển</td>
+</tr>
+<tr>
+<td><strong>ECS</strong></td>
+<td>Enterprise Collaboration System</td>
+<td><strong>Nhân viên với nhau</strong></td>
+<td>Teams, email nội bộ</td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> SCM là hệ thống <strong>interenterprise</strong> (<strong>liên doanh nghiệp</strong>, vượt ra ngoài công ty). ERP chỉ lo <strong>nội bộ</strong>.</p>
+<h3 id="m7">2.1. CRM: Customer Relationship Management</h3>
+<p><strong>Một câu:</strong> dùng công nghệ để quản lý mọi thứ liên quan tới khách hàng, gồm <strong>bán hàng, marketing và chăm sóc khách hàng</strong>, rồi nối các quy trình đó với phần còn lại của công ty.</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>5 nhóm chức năng CRM</strong> (lấy ví dụ một showroom điện thoại):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Làm gì</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contact &amp; Account Management</strong></td>
+<td>Ghi lại mọi lần liên hệ với khách và khách tiềm năng</td>
+<td>Lưu: chị Lan gọi hỏi iPhone ngày 3/12, hẹn ghé xem ngày 10/12</td>
+</tr>
+<tr>
+<td><strong>Sales</strong></td>
+<td>Công cụ cho nhân viên bán hàng</td>
+<td>Gợi ý mua kèm, mua nâng cấp (xem bên dưới)</td>
+</tr>
+<tr>
+<td><strong>Marketing &amp; Fulfillment</strong></td>
+<td>Chạy chiến dịch marketing, <strong>lọc khách tiềm năng</strong> (qualifying leads)</td>
+<td>Gửi SMS khuyến mãi cho khách từng hỏi về iPhone</td>
+</tr>
+<tr>
+<td><strong>Customer Service &amp; Support</strong></td>
+<td>Chăm sóc, hỗ trợ khách</td>
+<td><strong>Call center</strong> chuyển cuộc gọi tới đúng nhân viên; <strong>Help desk</strong> gợi ý cách sửa lỗi</td>
+</tr>
+<tr>
+<td><strong>Retention &amp; Loyalty</strong></td>
+<td>Giữ chân, thưởng khách trung thành</td>
+<td>Thẻ thành viên, tích điểm; dùng <strong>data mining</strong> tìm khách VIP</td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn star"><span class="ic-star" title="Hay ra đề">★</span><span class="ic-warn" title="Dễ nhầm">!</span> <strong>Cross-selling và Up-selling</strong> (rất hay hỏi):</p>
+<ul>
+<li><strong>Cross-selling</strong> (bán <strong>chéo</strong>): mời mua thêm <strong>món liên quan</strong>. Mua điện thoại thì mời mua ốp lưng, tai nghe. Ở McDonald's: "Anh có muốn thêm khoai tây chiên không?"</li>
+<li><strong>Up-selling</strong> (bán <strong>nâng cấp</strong>): mời mua <strong>bản tốt hơn, đắt hơn</strong>. Khách hỏi iPhone 16 thì giới thiệu iPhone 16 Pro. Ở Highlands: "Anh lấy size L nhé?"</li>
+</ul>
+<p><strong>CRM giúp gì:</strong> tìm đúng khách tốt nhất; cá nhân hoá ngay lập tức; biết khách liên hệ lúc nào; khách được phục vụ nhất quán ở mọi kênh.</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Vì sao CRM thất bại:</strong> chuẩn bị kém; <strong>mua phần mềm về rồi mong nó tự giải quyết vấn đề, mà không thay đổi quy trình làm việc trước</strong>; người liên quan không tham gia.</p>
+<h3 id="m8">2.2. ERP: Enterprise Resource Planning</h3>
+<p><strong>Một câu:</strong> một <strong>bộ phần mềm gồm nhiều module gắn liền nhau</strong> (kế toán, kho, sản xuất, nhân sự, bán hàng…) cùng dùng <strong>một cơ sở dữ liệu</strong>, phục vụ các quy trình <strong>nội bộ</strong>.</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>📦 <strong>Ví dụ:</strong> nhân viên bán hàng nhập đơn 100 thùng sữa → module Kho tự trừ tồn → module Sản xuất biết cần sản xuất thêm → module Kế toán tự ghi công nợ. Không ai phải nhập lại.</p>
+</div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>4 lợi ích của ERP:</strong></p>
+<ul>
+<li><strong>Quality &amp; efficiency</strong>: nhanh, ít sai.</li>
+<li><strong>Decreased costs</strong>: giảm chi phí.</li>
+<li><strong>Decision support</strong>: số liệu tức thời để ra quyết định.</li>
+<li><strong>Enterprise agility</strong>: công ty linh hoạt, phản ứng nhanh.</li>
+</ul>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Vì sao ERP thất bại:</strong></p>
+<ul>
+<li>Coi nhẹ độ phức tạp.</li>
+<li>Không cho nhân viên bị ảnh hưởng tham gia.</li>
+<li><strong>Làm quá nhiều, quá nhanh.</strong></li>
+<li>Đào tạo không đủ.</li>
+<li>Chuyển dữ liệu cũ và test chưa kỹ.</li>
+<li>Phụ thuộc quá nhiều vào nhà cung cấp hoặc tư vấn.</li>
+</ul>
+<h3 id="m9">2.3. SCM: Supply Chain Management</h3>
+<p><strong>Một câu:</strong> quản lý cả <strong>chuỗi</strong> đưa sản phẩm từ nguyên liệu tới tay khách, gồm nhà cung cấp → nhà máy → kho → nhà phân phối → cửa hàng → khách.</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🥛 Chuỗi của Vinamilk: trang trại bò → nhà máy → kho trung tâm → đại lý → Bách Hoá Xanh → người mua.</p>
+</div>
+<ul>
+<li><strong>Mục tiêu:</strong> chuỗi <strong>nhanh, hiệu quả, chi phí thấp</strong>.</li>
+<li><strong>Vấn đề hay gặp:</strong><ul>
+<li><strong>Dự báo nhu cầu sai hoặc quá lạc quan</strong> (dự đoán Tết bán 1 triệu hộp, thực tế chỉ bán 600 nghìn).</li>
+<li>Dữ liệu tồn kho sai.</li>
+<li>Các bên không phối hợp.</li>
+<li>Phần mềm SCM còn non trẻ.</li>
+</ul>
+</li>
+</ul>
+<h3 id="m10">2.4. ECS: Enterprise Collaboration System</h3>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>3C:</strong></p>
+<ul>
+<li><strong>Communicate</strong> (trao đổi thông tin): chat, email.</li>
+<li><strong>Coordinate</strong> (phối hợp công việc, tài nguyên): lịch họp chung, chia việc trên Trello.</li>
+<li><strong>Collaborate</strong> (cùng làm chung một sản phẩm): cùng sửa một Google Doc.</li>
+</ul>
+
+<div class="lesson-foot"><a class="btn primary" href="trac-nghiem.html#L1">Làm trắc nghiệm Bài 2 →</a></div></section><section class="lesson" id="bai-3"><h2>Bài 3. DSS: Decision Support System (Hệ hỗ trợ ra quyết định)</h2>
+<h3 id="m11">3.1. Ra quyết định</h3>
+<p><strong>Decision-making</strong> là dựa trên thông tin tốt nhất đang có để chọn hướng đi phù hợp nhất.</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>3 cấp quản lý</strong> (ví dụ chuỗi The Coffee House):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Cấp</th>
+<th>Ai</th>
+<th>Quyết định kiểu gì</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strategic</strong> (chiến lược)</td>
+<td>CEO, ban giám đốc</td>
+<td>Mục tiêu, chiến lược dài hạn</td>
+<td>Có mở rộng ra Campuchia không?</td>
+</tr>
+<tr>
+<td><strong>Tactical</strong> (chiến thuật)</td>
+<td>Quản lý cấp trung</td>
+<td>Chính sách, thủ tục cho từng bộ phận</td>
+<td>Quy định khuyến mãi quý tới</td>
+</tr>
+<tr>
+<td><strong>Operational</strong> (tác nghiệp)</td>
+<td>Quản lý cửa hàng, tổ trưởng</td>
+<td>Kế hoạch <strong>ngắn hạn</strong></td>
+<td>Xếp ca nhân viên tuần sau, lịch sản xuất tuần</td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>3 kiểu quyết định theo mức độ "có công thức sẵn hay không":</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Nghĩa</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structured</strong> (có cấu trúc)</td>
+<td><strong>Có quy trình sẵn</strong>, làm theo là ra</td>
+<td>Tồn kho &lt; 20 thì đặt thêm hàng</td>
+</tr>
+<tr>
+<td><strong>Semi-structured</strong> (bán cấu trúc)</td>
+<td>Có quy trình <strong>một phần</strong>, còn lại cần người phán đoán</td>
+<td>Nên giảm giá bao nhiêu % để xả hàng?</td>
+</tr>
+<tr>
+<td><strong>Unstructured</strong> (phi cấu trúc)</td>
+<td><strong>Không có công thức</strong>, phải dựa vào kinh nghiệm, trực giác</td>
+<td>Có nên ra mắt dòng sản phẩm hoàn toàn mới?</td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>DSS chủ yếu phục vụ quyết định bán cấu trúc (semi-structured).</strong></p>
+<h3 id="m12">3.2. <span class="ic-star" title="Hay ra đề">★</span> Thông tin tốt phải có 3 chiều</h3>
+<p>Mẹo nhớ: <strong>Time – Content – Form</strong> = <strong>Khi nào – Cái gì – Trông ra sao</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Chiều</th>
+<th>Hỏi</th>
+<th>Thuộc tính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time</strong> (thời gian)</td>
+<td>Có đúng lúc không?</td>
+<td><strong>Timeliness</strong> (có khi cần), <strong>Currency</strong> (mới, cập nhật), <strong>Frequency</strong> (tần suất), <strong>Time period</strong> (khoảng thời gian)</td>
+</tr>
+<tr>
+<td><strong>Content</strong> (nội dung)</td>
+<td>Có đúng, đủ không?</td>
+<td><strong>Accuracy</strong> (chính xác), <strong>Relevance</strong> (liên quan, hữu ích), <strong>Completeness</strong> (đầy đủ), <strong>Conciseness</strong> (súc tích), <strong>Scope</strong> (phạm vi), Performance</td>
+</tr>
+<tr>
+<td><strong>Form</strong> (hình thức)</td>
+<td>Có dễ đọc không?</td>
+<td><strong>Clarity</strong> (rõ ràng), <strong>Detail</strong> (độ chi tiết), <strong>Order</strong> (thứ tự), <strong>Presentation</strong> (trình bày), <strong>Media</strong> (phương tiện)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> <strong>"Currency" ở đây là "độ mới"</strong>, không phải tiền tệ, và nó thuộc chiều <strong>Time</strong>.</p>
+<p><strong>Quy trình ra quyết định</strong> (mô hình Simon; slide chỉ có hình):</p>
+<ol>
+<li><strong>Intelligence</strong>: phát hiện vấn đề. Doanh thu tháng này giảm.</li>
+<li><strong>Design</strong>: nghĩ ra các phương án. Giảm giá? Chạy quảng cáo? Ra món mới?</li>
+<li><strong>Choice</strong>: chọn một phương án. Chạy quảng cáo.</li>
+<li><strong>Implementation</strong>: thực hiện.</li>
+</ol>
+<h3 id="m13">3.3. <span class="ic-star" title="Hay ra đề">★</span> MIS và DSS: khác nhau chỗ nào?</h3>
+<p>Ví dụ dễ nhớ:</p>
+<ul>
+<li><strong>MIS</strong> giống <strong>tờ báo cáo in sẵn mỗi sáng</strong>: "Hôm qua bán được 500 ly". Bạn chỉ đọc, không hỏi thêm được.</li>
+<li><strong>DSS</strong> giống <strong>bảng tính bạn tự nghịch được</strong>: "Nếu tăng giá 5k/ly và lượng bán giảm 10% thì lời hay lỗ?"</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>MIS</th>
+<th>DSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cung cấp</td>
+<td>Tình hình hoạt động</td>
+<td>Công cụ phân tích một vấn đề cụ thể</td>
+</tr>
+<tr>
+<td>Cách dùng</td>
+<td>Báo cáo định kỳ, ngoại lệ, đẩy tới</td>
+<td><strong>Tương tác</strong>, hỏi đáp</td>
+</tr>
+<tr>
+<td>Định dạng</td>
+<td><strong>Cố định, định sẵn</strong></td>
+<td><strong>Ad hoc</strong>, tuỳ biến linh hoạt</td>
+</tr>
+<tr>
+<td>Cách tạo thông tin</td>
+<td>Trích xuất, tổng hợp dữ liệu</td>
+<td><strong>Mô hình phân tích</strong></td>
+</tr>
+<tr>
+<td>Loại quyết định</td>
+<td>Có cấu trúc</td>
+<td>Bán cấu trúc</td>
+</tr>
+</tbody>
+</table></div>
+<p>DSS dựa vào 3 thứ: <strong>mô hình phân tích</strong>, <strong>cơ sở dữ liệu chuyên biệt</strong>, và <strong>phán đoán của chính người ra quyết định</strong>.</p>
+<p><strong>KMS</strong> (Knowledge Management System) lưu và chia sẻ tri thức.</p>
+<ul>
+<li><strong>KBIS</strong> (Knowledge-Based IS) = <strong>một IS bình thường + knowledge base</strong> (kho tri thức).</li>
+</ul>
+<h3 id="m14">3.4. <span class="ic-star" title="Hay ra đề">★</span> 5 loại DSS</h3>
+<p>Mẹo nhớ: hỏi <strong>"nó dựa chủ yếu vào cái gì?"</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Dựa vào</th>
+<th>Ví dụ công cụ</th>
+<th>Ví dụ dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Communication-driven</strong></td>
+<td>Giao tiếp, họp nhóm</td>
+<td>Teams, Slack</td>
+<td>Cả team họp online để chốt kế hoạch</td>
+</tr>
+<tr>
+<td><strong>Data-driven</strong></td>
+<td>Lượng lớn <strong>dữ liệu có cấu trúc</strong> (bảng số)</td>
+<td>Power BI, Tableau</td>
+<td>Xem dashboard doanh thu theo vùng</td>
+</tr>
+<tr>
+<td><strong>Document-driven</strong></td>
+<td><strong>Tài liệu phi cấu trúc</strong> (văn bản, file)</td>
+<td>SharePoint, Google Drive</td>
+<td>Tìm lại hợp đồng, biên bản cũ để quyết định</td>
+</tr>
+<tr>
+<td><strong>Knowledge-driven</strong></td>
+<td><strong>Tri thức chuyên gia</strong></td>
+<td>IBM Watson, hệ chuyên gia</td>
+<td>Hệ thống tư vấn chẩn đoán bệnh</td>
+</tr>
+<tr>
+<td><strong>Model-driven</strong></td>
+<td><strong>Mô hình toán</strong>, thống kê, tối ưu, mô phỏng</td>
+<td>Excel, R, Python</td>
+<td>Tính phương án nhập hàng tối ưu</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Data-driven DSS</strong> phân tích dữ liệu lịch sử, thời gian thực và dữ liệu bên ngoài, dùng <strong>Data Warehouse, OLAP, công cụ BI</strong>. <span class="ic-star" title="Hay ra đề">★</span> <strong>BI chính là một data-driven DSS.</strong></p>
+<p><strong>Model-driven DSS:</strong> "mô hình" là trái tim. Chọn kỹ thuật theo bài toán:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bài toán</th>
+<th>Kỹ thuật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ít phương án, chọn cái tốt nhất</td>
+<td>Decision table, decision tree, AHP</td>
+</tr>
+<tr>
+<td>Nhiều phương án, cải tiến từng bước</td>
+<td>Linear programming (quy hoạch tuyến tính)</td>
+</tr>
+<tr>
+<td>Tìm lời giải "đủ tốt" bằng <strong>thử nghiệm</strong></td>
+<td><strong>Simulation</strong> (mô phỏng)</td>
+</tr>
+<tr>
+<td>Tìm lời giải "đủ tốt" bằng <strong>luật kinh nghiệm</strong></td>
+<td><strong>Heuristics</strong></td>
+</tr>
+<tr>
+<td>Dự đoán tương lai</td>
+<td>Forecasting (dự báo), Markov</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Predictive analytics</strong> (phân tích dự đoán): "chuyện gì <strong>có thể</strong> xảy ra?"</li>
+<li><strong>Prescriptive analytics</strong> (phân tích đề xuất): "<strong>nên làm gì</strong>?"</li>
+</ul>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>3 công cụ Excel, phân biệt bằng câu hỏi:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Câu hỏi</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What-if / Data Table</strong></td>
+<td>"<strong>Nếu</strong> đổi đầu vào <strong>thì</strong> kết quả ra sao?"</td>
+<td>Nếu giá 30k thay vì 25k thì lợi nhuận bao nhiêu?</td>
+</tr>
+<tr>
+<td><strong>Goal Seek</strong></td>
+<td>"Muốn đạt <strong>mục tiêu</strong> thì đầu vào phải là bao nhiêu?" (đi ngược)</td>
+<td>Muốn lời 50 triệu/tháng thì phải bán bao nhiêu ly?</td>
+</tr>
+<tr>
+<td><strong>Solver</strong></td>
+<td>Tối ưu khi có nhiều ràng buộc</td>
+<td>Chia ngân sách quảng cáo thế nào để lời nhiều nhất?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="m15">3.5. Tri thức và Hệ chuyên gia</h3>
+<p><strong>Knowledge</strong> (tri thức) là thông tin đã <strong>có ngữ cảnh và dùng để hành động được</strong>: "information in action".</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Hai loại tri thức:</strong></p>
+<ul>
+<li><strong>Explicit</strong> (hiện, tường minh): <strong>viết ra được, dạy được</strong>. Ví dụ: công thức pha trà sữa in trên giấy, sổ tay quy trình, phần mềm.</li>
+<li><strong>Tacit</strong> (ẩn, ngầm): <strong>nằm trong đầu, khó viết ra</strong>. Ví dụ: "cảm giác tay" của bartender lâu năm, kỹ năng lập trình của một người.</li>
+</ul>
+<p><strong>Expert System (ES)</strong> là phần mềm <strong>đóng vai chuyên gia</strong> để tư vấn cho người không phải chuyên gia. Chỉ giỏi trong <strong>một lĩnh vực hẹp</strong>.</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🩺 <strong>Ví dụ:</strong> ứng dụng hỏi triệu chứng rồi gợi ý có thể bị bệnh gì. Nó rất giỏi đúng một mảng, không trả lời chuyện ngoài lề được.</p>
+</div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Cấu tạo ES:</strong></p>
+<ul>
+<li><strong>Knowledge acquisition</strong>: lấy tri thức từ chuyên gia.</li>
+<li><strong>Knowledge representation</strong>: viết tri thức thành luật <strong>IF – THEN</strong>. Ví dụ: NẾU sốt + ho + mất vị giác THÌ nghi COVID.</li>
+<li><strong>Knowledge base</strong> (kho tri thức): gồm <strong>facts</strong> (sự thật) và <strong>heuristics</strong> (mẹo, luật kinh nghiệm, "rules of thumb").</li>
+<li><strong>Inference engine</strong> (bộ suy diễn): "bộ não" chạy các luật để đưa ra kết luận.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>✅ Ưu</th>
+<th>❌ Nhược</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhanh, nhất quán hơn người</td>
+<td>Phạm vi hẹp</td>
+</tr>
+<tr>
+<td>Gộp kiến thức của nhiều chuyên gia</td>
+<td><strong>Không tự học được</strong></td>
+</tr>
+<tr>
+<td>Không mệt, không stress</td>
+<td>Khó bảo trì</td>
+</tr>
+<tr>
+<td>Giữ lại tri thức khi chuyên gia nghỉ việc</td>
+<td>Tốn chi phí phát triển</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>"Expert"</strong> (chuyên gia) phải giải quyết vấn đề <strong>tốt hơn hẳn người bình thường</strong>.</p>
+<p><strong>Intelligent agent</strong> (tác tử thông minh) là "trợ lý phần mềm" (bot) tự làm việc thay người dùng.</p>
+<ul>
+<li><strong>Chatbot</strong> gồm: người dùng, máy (AI, avatar), knowledge base, giao diện, và <strong>NLP</strong> (Natural Language Processing). NLP là phần giúp máy <strong>hiểu</strong> người nói gì.</li>
+</ul>
+<p><strong>Thành phần của DSS</strong> (mô hình chuẩn): quản lý dữ liệu + quản lý mô hình + giao diện người dùng, có thể thêm quản lý tri thức.</p>
+
+<div class="lesson-foot"><a class="btn primary" href="trac-nghiem.html#L2">Làm trắc nghiệm Bài 3 →</a></div></section><section class="lesson" id="bai-4"><h2>Bài 4. BI: Business Intelligence (Trí tuệ kinh doanh)</h2>
+<h3 id="m16">4.1. BI là gì? Hiểu bằng ví dụ trước</h3>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🏪 <strong>Tình huống:</strong> chuỗi siêu thị mini có 50 cửa hàng. Giám đốc hỏi: "Tết năm sau nên nhập bao nhiêu thùng bánh kẹo?"
+Để trả lời, cần <strong>doanh số Tết 3 năm trước</strong> (nằm ở phần mềm bán hàng cũ), <strong>kế hoạch khuyến mãi</strong> (ở phòng marketing), <strong>đơn đặt trước</strong> (ở ERP), <strong>xu hướng trên mạng xã hội</strong> (dữ liệu bên ngoài).
+Không có hệ thống nào chứa đủ hết. <strong>Gom tất cả về một chỗ rồi phân tích để ra quyết định: đó chính là BI.</strong></p>
+</div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Định nghĩa:</strong></p>
+<ul>
+<li>BI là tập hợp <strong>ứng dụng, công nghệ và quy trình</strong> để <strong>thu thập, lưu trữ, truy cập và phân tích dữ liệu</strong>, giúp người làm kinh doanh ra quyết định tốt hơn (Watson).</li>
+<li>BI là một <strong>data-driven DSS</strong> (Negash &amp; Gray).</li>
+<li>Mục đích (Vercellis): trao cho <strong>knowledge workers</strong> (người làm việc bằng tri thức) công cụ để ra quyết định <strong>hiệu quả và kịp thời</strong>.</li>
+</ul>
+<p><strong>Data → Information → Knowledge</strong>, ví dụ nấu súp:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bậc</th>
+<th>Ví dụ nấu súp</th>
+<th>Trong BI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data</strong></td>
+<td>Rau, thịt, gia vị nằm lộn xộn trên bàn</td>
+<td>Dữ liệu thô từ nhiều hệ thống</td>
+</tr>
+<tr>
+<td><strong>Information</strong></td>
+<td>Đã rửa, cắt, nấu thành nồi súp</td>
+<td>Dữ liệu đã qua <strong>ETL</strong>, sạch, có tổ chức</td>
+</tr>
+<tr>
+<td><strong>Knowledge</strong></td>
+<td>Múc súp ra bát và ăn</td>
+<td>Người dùng đọc báo cáo, hiểu và ra quyết định</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rồi có thể đi tiếp lên <strong>Wisdom</strong> (sự khôn ngoan).</p>
+<p><strong>Vấn đề BI giải quyết:</strong> "<strong>quá nhiều dữ liệu, quá ít thông tin</strong>".</p>
+<h3 id="m17">4.2. Vì sao cần Data Warehouse (kho dữ liệu)?</h3>
+<ul>
+<li><strong>Vấn đề 1: dữ liệu không đồng nhất.</strong> Mỗi hệ thống một kiểu: chỗ ghi "Nam/Nữ", chỗ ghi "M/F"; cùng một khách mà ở quầy lưu bằng số điện thoại, ở web lưu bằng email.</li>
+<li><strong>Vấn đề 2: phân mảnh dọc ("vertical stove pipes" – như các ống khói riêng lẻ).</strong> Mỗi phòng ban một hệ thống, không nói chuyện với nhau.</li>
+</ul>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Hai cách gom dữ liệu:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Query-driven ("lười", hỏi khi cần)</th>
+<th>Warehousing (kho dữ liệu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cách làm</td>
+<td>Khi có câu hỏi mới chạy đi hỏi từng hệ thống</td>
+<td><strong>Gom và làm sạch trước</strong>, cất sẵn vào kho</td>
+</tr>
+<tr>
+<td>Ví dụ</td>
+<td>Mỗi lần nấu mới chạy ra chợ mua từng món</td>
+<td>Đi chợ một lần, sơ chế sẵn, cất tủ lạnh</td>
+</tr>
+<tr>
+<td>Nhược điểm</td>
+<td>Chậm; nguồn có thể sập; tích hợp phức tạp; tốn kém nếu hỏi thường xuyên; <strong>giành tài nguyên với hệ thống nguồn</strong></td>
+<td>Tốn công xây kho ban đầu</td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Hai định nghĩa Data Warehouse kinh điển:</strong></p>
+<ul>
+<li><strong>Inmon:</strong> DW là tập dữ liệu có 4 đặc điểm.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Đặc điểm</th>
+<th>Nghĩa</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Subject-oriented</strong></td>
+<td>Tổ chức theo <strong>chủ đề</strong> (khách hàng, sản phẩm, doanh thu), không theo ứng dụng</td>
+<td>Có khu "Khách hàng" gom từ mọi hệ thống</td>
+</tr>
+<tr>
+<td><strong>Integrated</strong></td>
+<td><strong>Tích hợp</strong>, thống nhất định dạng từ nhiều nguồn</td>
+<td>"M/F" và "Nam/Nữ" đều chuẩn hoá thành một kiểu</td>
+</tr>
+<tr>
+<td><strong>Time-variant</strong></td>
+<td><strong>Gắn thời gian</strong>, giữ lịch sử</td>
+<td>Biết khách An là hạng Bạc tới 30/6, từ 1/7 là hạng Vàng</td>
+</tr>
+<tr>
+<td><strong>Nonvolatile</strong></td>
+<td><strong>Không bị sửa, xoá</strong> tuỳ tiện; chỉ nạp thêm</td>
+<td>Dữ liệu năm 2022 vẫn nằm nguyên</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Kimball:</strong> DW là hệ thống <strong>trích xuất, làm sạch, chuẩn hoá, phân phối</strong> dữ liệu vào một <strong>kho dạng chiều (dimensional)</strong> để truy vấn và phân tích.</li>
+</ul>
+<p><strong>Hai kiến trúc nổi tiếng:</strong> Inmon (CIF – Corporate Information Factory) và Kimball (enterprise data bus).</p>
+<p><strong>Lược đồ của kho:</strong></p>
+<ul>
+<li><strong>Star schema</strong> (hình sao): một bảng sự kiện (fact) ở giữa, các bảng chiều (dimension) xung quanh.</li>
+<li><strong>Snowflake schema</strong> (bông tuyết): star schema nhưng các bảng chiều được tách nhỏ thêm.</li>
+<li>Hoặc chuẩn hoá 3NF.</li>
+</ul>
+<p><strong>Tiến hoá:</strong> DSS → EIS → BI.</p>
+<h3 id="m18">4.3. <span class="ic-star" title="Hay ra đề">★</span> OLTP và BI: hai thế giới khác nhau</h3>
+<ul>
+<li><strong>OLTP</strong> (Online Transaction Processing) là hệ thống chạy công việc hằng ngày. Ví dụ: máy tính tiền ghi từng đơn hàng.</li>
+<li><strong>BI</strong> dùng để nhìn lại, phân tích, dự báo.</li>
+</ul>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🏪 Máy tính tiền (OLTP) trả lời: "Đơn hàng #1234 bao nhiêu tiền?"
+BI trả lời: "So với Tết năm ngoái, miền Nam bán bánh kẹo tăng hay giảm, vì sao?"</p>
+</div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>OLTP (tác nghiệp)</th>
+<th>BI (kho dữ liệu + phân tích)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Để làm gì</td>
+<td><strong>Vận hành</strong>: bán, thu, đặt</td>
+<td><strong>Hiểu, dự báo, ra quyết định</strong></td>
+</tr>
+<tr>
+<td>Ai dùng</td>
+<td>Thu ngân, nhân viên (rất đông)</td>
+<td>Nhà phân tích, quản lý, lãnh đạo</td>
+</tr>
+<tr>
+<td>Thao tác</td>
+<td>Thêm, sửa, xoá từng dòng nhỏ</td>
+<td><strong>Đọc</strong> hàng triệu dòng, tổng hợp</td>
+</tr>
+<tr>
+<td>Thiết kế</td>
+<td><strong>Chuẩn hoá 3NF</strong></td>
+<td><strong>Star schema, cube</strong></td>
+</tr>
+<tr>
+<td>Phạm vi</td>
+<td>Một ứng dụng</td>
+<td>Nhiều nguồn, nhiều năm</td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> Hai loại này <strong>bổ sung cho nhau, không thay thế nhau</strong>. OLTP chính là nguồn dữ liệu đổ vào BI.</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Operational data và Decision support data</strong> khác nhau ở <strong>3 điểm chính:</strong></p>
+<ol>
+<li><strong>Time span</strong> (khoảng thời gian): hiện tại ↔ lịch sử nhiều năm.</li>
+<li><strong>Granularity</strong> (độ chi tiết): từng giao dịch ↔ số tổng hợp.</li>
+<li><strong>Dimensionality</strong> (số chiều): một chiều ↔ nhiều chiều (theo thời gian × vùng × sản phẩm…).</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Operational</th>
+<th>Decision support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dữ liệu</td>
+<td>Hiện tại, real-time</td>
+<td>Lịch sử, ảnh chụp theo tuần/tháng/năm</td>
+</tr>
+<tr>
+<td>Độ chi tiết</td>
+<td><strong>Atomic</strong> (từng dòng)</td>
+<td><strong>Tổng hợp</strong></td>
+</tr>
+<tr>
+<td>Mô hình</td>
+<td>Chuẩn hoá cao</td>
+<td>Không chuẩn hoá, đa chiều</td>
+</tr>
+<tr>
+<td>Chủ yếu làm</td>
+<td><strong>Cập nhật</strong></td>
+<td><strong>Truy vấn</strong></td>
+</tr>
+<tr>
+<td>Quan trọng nhất</td>
+<td>Tốc độ cập nhật</td>
+<td>Tốc độ đọc</td>
+</tr>
+<tr>
+<td>Dung lượng</td>
+<td>Hàng trăm GB</td>
+<td>TB đến PB</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="m19">4.4. <span class="ic-star" title="Hay ra đề">★</span> Sáu tình huống: OLTP gặp khó thì BI xử lý thế nào?</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>BI giải bằng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khách lên hạng thẻ ngày 1/7, báo cáo doanh thu tháng 6 theo hạng bị sai</td>
+<td><strong>SCD</strong> (Slowly Changing Dimension), kho <strong>time-variant</strong> giữ lịch sử</td>
+</tr>
+<tr>
+<td>Cùng một khách: quầy lưu SĐT, web lưu email, app lưu mã thành viên</td>
+<td><strong>ETL</strong> gộp về một mã khách duy nhất</td>
+</tr>
+<tr>
+<td>Báo cáo nặng chạy giờ cao điểm làm quầy thu ngân đứng hình</td>
+<td>Chạy báo cáo trên <strong>kho riêng</strong></td>
+</tr>
+<tr>
+<td>Đổi phần mềm bán hàng 3 lần, dữ liệu cũ nằm rải rác</td>
+<td>ETL gom về; kho <strong>nonvolatile</strong> giữ lâu dài</td>
+</tr>
+<tr>
+<td>Phòng Kinh doanh báo 52 tỷ, phòng Tài chính báo 45 tỷ</td>
+<td><strong>Metadata</strong> định nghĩa chỉ số thống nhất → "<strong>single version of the truth</strong>" (một phiên bản sự thật)</td>
+</tr>
+<tr>
+<td>"Vì sao miền Nam giảm 18%?"</td>
+<td><strong>OLAP drill-down</strong> tự đào sâu</td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Các thao tác OLAP</strong> (tưởng tượng một khối Rubik dữ liệu với 3 chiều Thời gian × Vùng × Sản phẩm):</p>
+<ul>
+<li><strong>Drill-down</strong> (khoan sâu): Miền Nam → TP.HCM → Cửa hàng Quận 1.</li>
+<li><strong>Slice</strong> (cắt lát): chỉ xem <strong>một</strong> giá trị của một chiều, ví dụ chỉ Miền Nam.</li>
+<li><strong>Dice</strong> (cắt khối): lọc theo <strong>nhiều</strong> chiều, ví dụ Miền Nam + Quý 4 + Bánh kẹo.</li>
+</ul>
+<p><strong>Đưa dữ liệu mới vào kho bằng cách nào?</strong></p>
+<ul>
+<li><strong>Batch</strong> (theo lô): nạp định kỳ, trễ vài giờ đến một ngày. Dùng cho doanh thu tháng, so cùng kỳ.</li>
+<li><strong>Streaming</strong> (liên tục): trễ vài giây. Dùng cho <strong>phát hiện gian lận lúc quẹt thẻ</strong>, cảnh báo sắp hết hàng.</li>
+</ul>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>4 mức phân tích</strong> (từ dễ tới khó):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Câu hỏi</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Descriptive</strong> (mô tả)</td>
+<td>Chuyện gì đã xảy ra?</td>
+<td>Tháng 9 doanh thu 10 tỷ</td>
+</tr>
+<tr>
+<td><strong>Diagnostic</strong> (chẩn đoán)</td>
+<td>Vì sao?</td>
+<td>Vì cửa hàng Q1 đóng cửa sửa chữa</td>
+</tr>
+<tr>
+<td><strong>Predictive</strong> (dự đoán)</td>
+<td>Chuyện gì sẽ xảy ra?</td>
+<td>Tết tới sẽ bán khoảng 8.000 thùng</td>
+</tr>
+<tr>
+<td><strong>Prescriptive</strong> (đề xuất)</td>
+<td>Nên làm gì?</td>
+<td>Nên nhập 8.500 thùng, chuyển bớt hàng từ kho A sang B</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="m20">4.5. <span class="ic-star" title="Hay ra đề">★</span> Cấu tạo của BI</h3>
+<p><strong>4 thành phần chính</strong> (nhìn vào một dashboard là thấy đủ cả 4):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Là gì</th>
+<th>Trên dashboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Warehouse</strong></td>
+<td>Kho chứa dữ liệu đã tích hợp</td>
+<td>"Số liệu cập nhật lúc 2:00 sáng"</td>
+</tr>
+<tr>
+<td><strong>Business Analytics</strong></td>
+<td>Các phép phân tích</td>
+<td>Nút lọc theo miền, so sánh tháng 9 với tháng 8</td>
+</tr>
+<tr>
+<td><strong>BPM</strong> (Business Performance Management)</td>
+<td><strong>So thực tế với mục tiêu, KPI</strong>, cảnh báo</td>
+<td>"Đạt 85% KPI", ô đỏ khi vượt ngưỡng</td>
+</tr>
+<tr>
+<td><strong>User Interface</strong></td>
+<td>Giao diện</td>
+<td>Chính màn hình, nút bấm, màu sắc</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4 nhóm dịch vụ BI</strong> (theo dòng chảy dữ liệu):</p>
+<ol>
+<li><strong>Integration</strong> (tích hợp): ETL.</li>
+<li><strong>Data Management</strong> (quản lý dữ liệu): DW, data mart, OLAP cube.</li>
+<li><strong>Reporting &amp; Analytical</strong> (báo cáo, phân tích): dashboard, truy vấn ad-hoc, data mining, dự báo.</li>
+<li><strong>Information Delivery</strong> (phân phối): web portal, gửi báo cáo định kỳ.</li>
+</ol>
+<p><strong>4 lớp kiến trúc BI</strong> (như xây nhà):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Giống khi xây nhà</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Information architecture</strong></td>
+<td>Gia chủ cần gì</td>
+<td><strong>What, Who, Where, Why</strong>: cần số gì, ai xem, lấy ở đâu, để làm gì</td>
+</tr>
+<tr>
+<td><strong>Data architecture</strong></td>
+<td>Bản vẽ đường điện nước</td>
+<td>Dữ liệu đi từ nguồn đến người dùng thế nào; nền tảng cho data governance</td>
+</tr>
+<tr>
+<td><strong>Technical architecture</strong></td>
+<td>Kết cấu các tầng</td>
+<td>4 tầng: Data sources → Data warehousing → Information access &amp; data integration → BI &amp; analytics</td>
+</tr>
+<tr>
+<td><strong>Product architecture</strong></td>
+<td>Chọn thương hiệu gạch, sơn</td>
+<td>Chọn SSIS, Snowflake, Power BI…</td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> <strong>Chọn công cụ (product) sau cùng.</strong> Đừng mua Power BI trước rồi mới nghĩ cần báo cáo gì.</p>
+<p><strong>Ai dùng BI:</strong> IT developers, analysts, information workers, managers &amp; executives, nhân viên tuyến đầu, kể cả nhà cung cấp, khách hàng, cơ quan quản lý.</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>BI tạo giá trị cho 3 nhóm quy trình (Williams, 2004):</strong></p>
+<ul>
+<li><strong>Management</strong>: lập kế hoạch, ngân sách, theo dõi hiệu quả.</li>
+<li><strong>Revenue generating</strong> (tạo doanh thu): phân khúc khách hàng, chiến dịch marketing, bán hàng.</li>
+<li><strong>Resource consumption</strong> (tiêu tốn nguồn lực): sản xuất, mua hàng, chuỗi cung ứng.</li>
+</ul>
+<p><strong>Lợi ích của BI:</strong> mục tiêu chính là <strong>ra quyết định tốt hơn</strong>. Ngoài ra có kiến trúc tích hợp, giao diện chung, <strong>kho dữ liệu chung → một phiên bản số liệu duy nhất</strong>, tổ chức hoạt động tốt hơn.</p>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> Các lợi ích này <strong>không có ngay</strong>: cần nhiều tiền, người và thời gian.</p>
+<p><strong>Thách thức:</strong> chi phí cao, phức tạp, mất thời gian.</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>📉 <strong>Bài học:</strong> siêu thị làm dashboard tồn kho, nhưng mã sản phẩm ở máy bán hàng và ở ERP không khớp. Dashboard báo "hết hàng" trong khi kho còn, nên quản lý không tin dashboard nữa.
+<strong>Chất lượng và quản trị dữ liệu mới quyết định BI có được tin hay không</strong>, không phải công cụ xịn.</p>
+</div>
+<p><strong>Một số ứng dụng BI:</strong></p>
+<ul>
+<li><strong>Dashboard</strong>: một màn hình tóm tắt nhanh bằng đồng hồ, biểu đồ, màu sắc.</li>
+<li><strong>Reporting</strong>: báo cáo in ấn chuẩn.</li>
+<li><strong>Data mining</strong>, gồm 4 bước: đặt mục tiêu → chuẩn bị dữ liệu → xây mô hình → triển khai và bảo trì.</li>
+</ul>
+<p><strong>BI và các "người họ hàng":</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Thời kỳ</th>
+<th>Câu hỏi điển hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSS</td>
+<td>1960s–80s</td>
+<td>Nên đặt bao nhiêu hàng theo mô hình tồn kho?</td>
+</tr>
+<tr>
+<td><strong>BI</strong></td>
+<td>1990s–nay</td>
+<td>Doanh thu theo vùng, so cùng kỳ, đạt bao nhiêu % KPI?</td>
+</tr>
+<tr>
+<td>Data Analytics</td>
+<td>2000s–nay</td>
+<td>Yếu tố nào làm doanh thu miền Nam giảm?</td>
+</tr>
+<tr>
+<td>Data Science</td>
+<td>2010s–nay</td>
+<td>Khách nào sắp bỏ đi? Tuần sau bán bao nhiêu?</td>
+</tr>
+<tr>
+<td>Big Data</td>
+<td>2010s–nay</td>
+<td>Phân tích hàng tỷ dòng log, camera (5V: Volume, Velocity, Variety…)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> Recommender system <strong>không phải là BI</strong>. Nó là một ứng dụng BI nâng cao, mạnh về predictive và prescriptive.</p>
+
+<div class="lesson-foot"><a class="btn primary" href="trac-nghiem.html#L3">Làm trắc nghiệm Bài 4 →</a></div></section><section class="lesson" id="bai-5"><h2>Bài 5. Recommender System (Hệ thống gợi ý)</h2>
+<h3 id="m21">5.1. Là gì và để làm gì?</h3>
+<p><strong>Recommender System (RS)</strong> là phần mềm <strong>gợi ý</strong> thứ bạn có thể thích: phim trên Netflix, sản phẩm trên Shopee, nhạc trên Spotify, video trên TikTok.</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Lý do chính:</strong> <strong>giúp người dùng chọn được giữa một kho nội dung khổng lồ.</strong> Netflix có hàng chục nghìn phim; bạn không thể xem hết danh sách.
+<span class="ic-warn" title="Dễ nhầm">!</span> RS <strong>không tạo nội dung mới</strong> và cũng <strong>không dùng để phân loại dữ liệu</strong>.</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Search và Recommendation:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Search (tìm kiếm) = <strong>Pull</strong> (kéo)</th>
+<th>Recommendation (gợi ý) = <strong>Push</strong> (đẩy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người dùng</td>
+<td><strong>Biết</strong> mình muốn gì</td>
+<td><strong>Chưa biết</strong>, muốn khám phá</td>
+</tr>
+<tr>
+<td>Đầu vào</td>
+<td>Câu truy vấn</td>
+<td>Hành vi, hồ sơ, ngữ cảnh</td>
+</tr>
+<tr>
+<td>Ví dụ</td>
+<td>Gõ "phim Christopher Nolan"</td>
+<td>Trang chủ Netflix tự hiện phim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4 nguyên liệu của RS:</strong></p>
+<ul>
+<li><strong>Users</strong>: người dùng và sở thích.</li>
+<li><strong>Items</strong>: phim, sản phẩm và thuộc tính của chúng.</li>
+<li><strong>Interactions</strong>: dấu vết hành vi như chấm sao, xem, mua.</li>
+<li><strong>Context</strong>: thời gian, địa điểm, thiết bị (tối thứ Bảy, xem trên TV).</li>
+</ul>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Hai loại phản hồi:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Explicit (rõ ràng)</th>
+<th>Implicit (ngầm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Là gì</td>
+<td>Người dùng <strong>tự nói</strong></td>
+<td>Hệ thống <strong>tự suy</strong> từ hành vi</td>
+</tr>
+<tr>
+<td>Ví dụ</td>
+<td>Chấm 5 sao, bấm like</td>
+<td>Click, thời gian xem, đã mua</td>
+</tr>
+<tr>
+<td>Ưu và nhược</td>
+<td><strong>Chính xác nhưng hiếm</strong> (ít ai chấm sao)</td>
+<td><strong>Nhiều nhưng nhiễu</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> Với implicit, <strong>ô trống chưa chắc là "không thích"</strong>; có thể chỉ là <strong>chưa xem</strong>.</p>
+<p><strong>RS dự đoán cái gì?</strong></p>
+<ul>
+<li><strong>Rating prediction</strong>: An sẽ chấm phim này mấy sao?</li>
+<li><strong>Top-K</strong>: 10 phim nào nên hiện trên trang chủ của An?</li>
+<li><strong>Next-item</strong>: xem xong tập này, An sẽ xem gì tiếp?</li>
+</ul>
+<h3 id="m22">5.2. <span class="ic-star" title="Hay ra đề">★</span> Các phương pháp gợi ý</h3>
+<p><strong>A. Non-personalized (không cá nhân hoá):</strong> ai cũng thấy giống nhau.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Popularity-based</strong> (theo độ phổ biến)</td>
+<td>Mục "Top 10 phim hot hôm nay"; <strong>hợp với người dùng mới</strong> chưa có lịch sử</td>
+</tr>
+<tr>
+<td><strong>Demographics-based</strong> (theo nhân khẩu)</td>
+<td>Gợi ý theo tuổi, giới tính, vùng</td>
+</tr>
+<tr>
+<td><strong>Association rules</strong> (luật kết hợp)</td>
+<td>"Khách mua tã cũng hay mua bia"</td>
+</tr>
+<tr>
+<td><strong>Temporal</strong> (theo thời gian, mùa)</td>
+<td>Gần Tết thì gợi ý bánh mứt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>B. Personalized (cá nhân hoá):</strong> mỗi người thấy một kiểu.</p>
+<p><strong>① Content-based (dựa trên nội dung)</strong>
+<strong>Ý tưởng:</strong> "Bạn thích phim A, phim B <strong>giống</strong> A, vậy gợi ý B."</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🎬 An đã thích Avengers, Inception, Interstellar (đều là khoa học viễn tưởng, hành động). Hệ thống thấy phim <strong>Dune 2</strong> cũng là khoa học viễn tưởng, hành động, nên gợi ý cho An, <strong>dù chưa ai xem Dune 2</strong>.</p>
+</div>
+<ul>
+<li>✅ Cá nhân hoá; <strong>không bị item cold-start</strong> (phim mới chưa ai xem vẫn gợi ý được, vì chỉ cần biết thể loại).</li>
+<li>❌ <strong>Kém đa dạng</strong>: toàn gợi ý phim na ná nhau, xem mãi một kiểu. ❌ Phụ thuộc vào việc mô tả đặc trưng của item.</li>
+</ul>
+<p><strong>② Collaborative Filtering – CF (lọc cộng tác)</strong>
+<strong>Ý tưởng:</strong> "<strong>Người giống bạn</strong> thích gì thì bạn cũng sẽ thích cái đó." Nguyên văn: <em>người có sở thích giống nhau trong quá khứ sẽ thích giống nhau trong tương lai.</em></p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>🎬 Bình chấm phim gần giống An nhất. Bình rất thích <strong>Parasite</strong> (phim tâm lý, không phải khoa học viễn tưởng), An chưa xem, nên gợi ý Parasite cho An.
+Đây là gợi ý <strong>bất ngờ mà hay (serendipity)</strong>, điều content-based không làm được.</p>
+</div>
+<ul>
+<li>Có 2 kiểu: <strong>User-based</strong> (tìm <strong>người</strong> giống mình) và <strong>Item-based</strong> (tìm <strong>món</strong> hay được thích cùng nhau; Amazon dùng kiểu này).</li>
+<li>✅ Gợi ý được thứ mới lạ, bất ngờ.</li>
+<li>❌ Bị <strong>sparsity</strong> (dữ liệu thưa), <strong>cold-start</strong> (người dùng mới, phim mới chưa có ai chấm thì không có gì để so), <strong>khó mở rộng</strong>.</li>
+</ul>
+<p><strong>③ Context-aware (theo ngữ cảnh)</strong>
+"Đúng gợi ý, đúng lúc." Ví dụ: Google Maps gợi ý quán ăn <strong>gần đây, đang mở cửa</strong>; Spotify gợi ý playlist "Workout" hay "Focus".</p>
+<p><strong>④ Hybrid (lai)</strong>
+Kết hợp nhiều cách để bù trừ điểm yếu. Ví dụ: <strong>Netflix = CF + content-based.</strong></p>
+<ul>
+<li><strong>Weighted hybrid</strong>: cộng điểm các phương pháp theo trọng số.</li>
+<li><strong>Switching hybrid</strong>: <strong>đổi</strong> phương pháp tuỳ tình huống (người dùng mới thì dùng popularity, người dùng cũ thì dùng CF).</li>
+</ul>
+<h3 id="m23">5.3. Khó khăn và cách khắc phục</h3>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Thách thức chính:</strong></p>
+<ul>
+<li><strong>Cold start</strong>: người dùng mới hoặc item mới, chưa có dữ liệu.</li>
+<li><strong>Data sparsity</strong>: ma trận người dùng × phim hầu như trống (Netflix chỉ khoảng 1,2% ô có dữ liệu).</li>
+<li><strong>Scalability</strong>: 100.000 người dùng đã cần khoảng 5 tỷ phép so sánh từng cặp.</li>
+<li><strong>Privacy</strong>: quyền riêng tư.</li>
+<li><strong>Bias &amp; diversity</strong>: thiên lệch, thiếu đa dạng.</li>
+</ul>
+<p><strong>Giảm khối lượng tính toán:</strong></p>
+<ul>
+<li>Giảm chiều bằng <strong>SVD / Matrix Factorization</strong>.</li>
+<li>Tính trước rồi cập nhật định kỳ.</li>
+<li><strong>Gom cụm</strong> (clustering) rồi chỉ so trong cụm.</li>
+</ul>
+<p><strong>Các kỹ thuật hiện đại</strong> (mỗi bước sửa một điểm yếu của bước trước):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Thời kỳ</th>
+<th>Kỹ thuật</th>
+<th>Sửa được gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1990s–2000s</td>
+<td>CF dựa trên độ tương đồng</td>
+<td>Học từ đám đông</td>
+</tr>
+<tr>
+<td>2006–2009</td>
+<td><strong>Matrix Factorization</strong></td>
+<td><strong>Sparsity, scalability</strong></td>
+</tr>
+<tr>
+<td>2016+</td>
+<td>Deep learning, <strong>Sequential</strong> (theo chuỗi)</td>
+<td>Sở thích thay đổi theo thời gian</td>
+</tr>
+<tr>
+<td>2019+</td>
+<td>Knowledge Graph, GNN</td>
+<td>Sparsity và <strong>giải thích được</strong> ("vì bạn thích Inception, cũng của Nolan")</td>
+</tr>
+<tr>
+<td>2023+</td>
+<td>LLM, generative</td>
+<td>Cold-start, hội thoại, giải thích</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Matrix Factorization</strong> học các "sở thích ẩn". Ví dụ mỗi phim có độ "viễn tưởng" và độ "cảm xúc", mỗi người dùng có khẩu vị tương ứng; ghép hai thứ lại thì đoán được điểm.</li>
+<li class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> <strong>Rủi ro của LLM:</strong> gợi ý phim <strong>không có trong kho</strong> (bịa ra). Cách khắc phục: bắt LLM chỉ chọn từ catalog thật.</li>
+</ul>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Một RS thực tế chạy qua 3 tầng</strong> (như tuyển dụng):</p>
+<ol>
+<li><strong>Candidate generation</strong> (vòng hồ sơ): từ hàng triệu item lọc nhanh còn vài trăm.</li>
+<li><strong>Ranking</strong> (phỏng vấn): chấm kỹ, xếp hạng còn vài chục.</li>
+<li><strong>Re-ranking</strong> (vòng cuối): điều chỉnh cho đa dạng, mới, đúng luật.</li>
+</ol>
+<p>Sau đó hiển thị cho người dùng, rồi người dùng click, xem, và dữ liệu đó quay lại huấn luyện mô hình (feedback loop).</p>
+<h3 id="m24">5.4. <span class="ic-star" title="Hay ra đề">★</span> Đánh giá RS</h3>
+<ul>
+<li><strong>Offline</strong> (trên dữ liệu có sẵn): chia tập train/test, đo <strong>Precision, Recall, F1, MAE, MSE, NDCG</strong>.<ul>
+<li><strong>NDCG</strong> thưởng nhiều hơn khi phim đúng nằm <strong>ở vị trí cao</strong> trong danh sách. Phim An thích ở vị trí #1 thì điểm cao hơn khi nó nằm ở #3.</li>
+</ul>
+</li>
+<li><strong>Online</strong>: <strong>A/B testing</strong>. Một nửa người dùng dùng mô hình cũ, nửa còn lại dùng mô hình mới, rồi so tỉ lệ click, thời gian xem. <strong>Offline rẻ; online là kết luận cuối cùng.</strong></li>
+<li><strong>"Chính xác chưa phải là tất cả"</strong>, cần thêm:<ul>
+<li><strong>Diversity</strong> (đa dạng): đừng hiện 10 phim viễn tưởng liên tiếp.</li>
+<li><strong>Novelty</strong> (mới lạ): thứ người dùng chưa từng nghe.</li>
+<li><strong>Coverage</strong> (độ phủ): bao nhiêu phần kho từng được gợi ý.</li>
+<li><strong>Serendipity</strong> (bất ngờ thú vị).</li>
+</ul>
+</li>
+<li class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> <strong>Popularity bias → filter bubble</strong> (bong bóng lọc): phim hot được gợi ý nhiều → được click nhiều → càng được gợi ý → người dùng chỉ thấy một kiểu nội dung.</li>
+</ul>
+
+<div class="lesson-foot"><a class="btn primary" href="trac-nghiem.html#L4">Làm trắc nghiệm Bài 5 →</a></div></section><section class="lesson" id="bai-6"><h2>Bài 6. Mô hình hoá nghiệp vụ (Business Modeling)</h2>
+<h3 id="m25">6.1. Lịch sử và phương pháp</h3>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Dòng thời gian:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Năm</th>
+<th>Mô hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~1899</td>
+<td>Gantt chart (biểu đồ tiến độ)</td>
+</tr>
+<tr>
+<td>1950s</td>
+<td>PERT chart</td>
+</tr>
+<tr>
+<td><strong>1970s</strong></td>
+<td><strong>DFD</strong></td>
+</tr>
+<tr>
+<td><strong>Giữa 1990s</strong></td>
+<td><strong>UML</strong></td>
+</tr>
+<tr>
+<td><strong>2000+</strong></td>
+<td><strong>BPMN</strong> (chỉ dùng cho quy trình nghiệp vụ)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SA/SD</strong> là phương pháp <strong>hướng chức năng</strong>: xem hệ thống như một <strong>hộp đen</strong> rồi chia nhỏ dần.</p>
+<ul>
+<li><strong>SA</strong> (Structured Analysis – phân tích): biến tài liệu yêu cầu (<strong>SRS</strong>) thành <strong>DFD</strong>, tức hệ thống <strong>làm gì</strong> theo góc nhìn người dùng.</li>
+<li><strong>SD</strong> (Structured Design – thiết kế): biến các chức năng thành <strong>các module</strong>, vẽ bằng <strong>structure chart</strong>, tức <strong>xây phần mềm</strong> thế nào.</li>
+</ul>
+<h3 id="m26">6.2. <span class="ic-star" title="Hay ra đề">★</span> DFD: Data Flow Diagram (Sơ đồ luồng dữ liệu)</h3>
+<p>DFD vẽ <strong>dữ liệu chạy đi đâu, được xử lý ở đâu, lưu ở đâu</strong>. Nó <strong>không</strong> vẽ thứ tự hay điều kiện.</p>
+<div class="example"><div class="ex-label">Ví dụ</div>
+<p>📚 <strong>Ví dụ thư viện:</strong> Độc giả đưa <em>Thẻ + Sách</em> → <strong>Kiểm tra mượn</strong> → đọc <strong>Quy định</strong> → <strong>Lập phiếu mượn</strong> → ghi vào kho <strong>Phiếu mượn</strong> → trả <em>Thông báo được mượn</em> cho Độc giả.</p>
+</div>
+<p><strong>4 ký hiệu:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Là gì</th>
+<th>Đặt tên</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Process</strong> (xử lý)</td>
+<td>Một công việc biến đổi dữ liệu</td>
+<td><strong>Động từ + bổ ngữ</strong>, có số thứ tự</td>
+<td>1. Lập hoá đơn; 2. Kiểm tra tồn kho</td>
+</tr>
+<tr>
+<td><strong>Data flow</strong> (dòng dữ liệu)</td>
+<td>Mũi tên, dữ liệu di chuyển</td>
+<td><strong>Cụm danh từ</strong></td>
+<td>Thông tin đặt hàng</td>
+</tr>
+<tr>
+<td><strong>Data store</strong> (kho dữ liệu)</td>
+<td>Nơi lưu</td>
+<td><strong>Danh từ</strong></td>
+<td>Hoá đơn, Danh sách khách hàng</td>
+</tr>
+<tr>
+<td><strong>External entity / Terminal</strong> (tác nhân ngoài)</td>
+<td>Người, tổ chức, hệ thống <strong>bên ngoài</strong> trao đổi dữ liệu với hệ thống</td>
+<td><strong>Danh từ</strong></td>
+<td>Khách hàng, Nhà cung cấp, Ngân hàng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Có 2 bộ ký hiệu: <strong>Gane &amp; Sarson</strong> và <strong>DeMarco &amp; Yourdon</strong>.</p>
+<p class="warn"><span class="ic-warn" title="Dễ nhầm">!</span> <strong>Bẫy hay gặp:</strong></p>
+<ul>
+<li>Data flow <strong>không thể hiện luồng điều khiển</strong> ("nếu… thì…", "sau đó…").</li>
+<li>Mũi tên <strong>đi vào</strong> kho = <strong>ghi, cập nhật</strong>. Mũi tên <strong>đi ra</strong> khỏi kho = <strong>đọc</strong>.</li>
+<li>Mũi tên 2 đầu chỉ dùng khi vừa đọc vừa cập nhật <strong>cùng một</strong> bảng.</li>
+<li>Tác nhân ngoài <strong>độc lập</strong> với hệ thống: hệ thống không điều khiển được nó.</li>
+</ul>
+<h3 id="m27">6.3. <span class="ic-star" title="Hay ra đề">★</span> 7 quy tắc phân rã (T1–T7)</h3>
+<p>"Phân rã" là chẻ một khối lớn thành các khối nhỏ hơn.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Quy tắc</th>
+<th>Làm gì</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T1</strong></td>
+<td>1 process tách thành nhiều process, nối bằng <strong>data flow</strong></td>
+<td>"Bán hàng" thành "Lập hoá đơn" → "Thu tiền"</td>
+</tr>
+<tr>
+<td><strong>T2</strong></td>
+<td>1 process tách thành nhiều process, nối bằng <strong>data store</strong> (hai bước <strong>khác thời điểm</strong>)</td>
+<td>"Nhận đơn" → lưu <strong>Đơn hàng</strong> → hôm sau "Giao hàng" đọc ra</td>
+</tr>
+<tr>
+<td><strong>T3</strong></td>
+<td>Tách thành các process <strong>không nối nhau</strong></td>
+<td>"Quản lý thư viện" thành "Cho mượn" và "Nhập sách"</td>
+</tr>
+<tr>
+<td><strong>T4</strong></td>
+<td>Tách 1 data flow thành nhiều data flow</td>
+<td>"Thông tin mượn" thành "Thẻ" + "Mã sách"</td>
+</tr>
+<tr>
+<td><strong>T5</strong></td>
+<td>Tinh chỉnh data flow</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>T6</strong></td>
+<td>Tách 1 data store thành nhiều store</td>
+<td>"Hồ sơ" thành "Độc giả" + "Sách"</td>
+</tr>
+<tr>
+<td><strong>T7</strong></td>
+<td>Tạo data store mới sinh ra từ store cũ</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>3 chiến lược phân tích:</strong> <strong>Top-down</strong> (trên xuống), <strong>Bottom-up</strong> (dưới lên), <strong>Inside-out</strong> (từ trong ra).</p>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Top-down:</strong> từ tổng quát, chẻ dần ra chi tiết.</p>
+<ul>
+<li>Tiêu chí khi chẻ: <strong>tính độc lập</strong>, nghĩa là các mảnh sau khi chẻ <strong>càng ít dính nhau càng tốt</strong>.</li>
+<li><strong>3 bước:</strong><ol>
+<li>Vẽ <strong>context diagram</strong> (sơ đồ ngữ cảnh = <strong>DFD mức 0</strong>): cả hệ thống là <strong>một hình tròn</strong> ở giữa, xung quanh là các tác nhân ngoài và các mũi tên vào/ra.</li>
+<li>Áp các quy tắc T1–T7, chẻ nhiều lần.</li>
+<li>Kiểm tra, bổ sung data store và data flow còn thiếu.</li>
+</ol>
+</li>
+</ul>
+<h3 id="m28">6.4. Thiết kế xử lý (Structured Design)</h3>
+<p><strong>Bước 1. Chia hệ thống thành các phần nhỏ dễ quản lý</strong></p>
+<ul>
+<li class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Cohesion</strong> (độ kết dính bên trong) <strong>càng cao càng tốt</strong> và <strong>Coupling</strong> (độ phụ thuộc giữa các phần) <strong>càng lỏng càng tốt</strong>.</li>
+<li>Ví dụ đời thường: mỗi phòng ban nên làm trọn một mảng việc (cohesion cao) và ít phải chạy qua phòng khác xin chữ ký (coupling lỏng).</li>
+<li>Gom nhóm theo:<ul>
+<li><strong>Thực thể</strong>: mọi xử lý về KHÁCH_HÀNG một nhóm.</li>
+<li><strong>Sự kiện giao dịch</strong>: mọi thứ xảy ra khi "khách đặt hàng".</li>
+<li><strong>Vai trò người dùng</strong>: mọi việc của thủ thư.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Bước 2. Xây mô hình thiết kế xử lý</strong></p>
+<ul>
+<li>Tách việc <strong>thủ công</strong> và việc <strong>tự động</strong>. Ví dụ: "Lập phiếu đặt" do máy làm (tự động); "Bộ phận sản xuất ký xác nhận" do người làm (thủ công).</li>
+<li>Xác định <strong>vai trò</strong> của từng xử lý: tiếp nhận yêu cầu hay xử lý yêu cầu.</li>
+</ul>
+<p><strong>Bước 3. Xây kiến trúc phần mềm</strong></p>
+<ul>
+<li>Vẽ <strong>structure chart</strong>: module "sếp" ("Boss") gọi các module con.</li>
+<li><strong>Module</strong> = một đơn vị chức năng: hàm, class, form, menu…</li>
+<li>Chỉ dựa trên phần <strong>tự động</strong>. Vẽ sơ đồ tổng quát trước, chi tiết sau.</li>
+</ul>
+<p><strong>Thiết kế 1 lớp và 3 lớp</strong> (ví dụ chức năng Mượn sách):</p>
+<ul>
+<li><strong>1 lớp</strong>: một Class Form làm hết, từ nhập thẻ, kiểm tra đến đọc/ghi CSDL.</li>
+<li><strong>3 lớp</strong>: tách riêng <strong>Giao diện</strong> (form) → <strong>Xử lý nghiệp vụ</strong> (kiểm tra thẻ, kiểm tra sách) → <strong>Truy cập dữ liệu</strong> (đọc thẻ, ghi phiếu mượn vào CSDL).</li>
+<li>Ví dụ quán ăn: bồi bàn (giao diện), đầu bếp (xử lý), thủ kho (dữ liệu).</li>
+</ul>
+
+<div class="lesson-foot"><a class="btn primary" href="trac-nghiem.html#L5">Làm trắc nghiệm Bài 6 →</a></div></section><section class="lesson" id="bai-7"><h2>Bài 7. Đặc tả xử lý và Thiết kế CSDL</h2>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Process Specification</strong> là "bản mô tả chi tiết" cho từng hình tròn trong DFD. Gồm:</p>
+<ul>
+<li><strong>Process ID &amp; Name</strong>: phải khớp DFD (ví dụ "2.0 – Kiểm tra tồn kho").</li>
+<li><strong>Inputs / Outputs</strong>: các mũi tên vào/ra, phải khớp DFD.</li>
+<li><strong>Processing Logic</strong>: mô tả cách xử lý bằng một trong hai cách:</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Cách</th>
+<th>Khi nào dùng</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pseudocode</strong> (mã giả)</td>
+<td>Việc <strong>tuần tự</strong>, điều kiện đơn giản, tính toán, vòng lặp</td>
+<td>NẾU tồn kho &lt; số lượng đặt THÌ báo hết hàng, NGƯỢC LẠI giữ hàng và lập đơn</td>
+</tr>
+<tr>
+<td><strong>Decision Table</strong> (bảng quyết định)</td>
+<td><strong>Nhiều điều kiện kết hợp</strong>, luật phức tạp</td>
+<td>Chiết khấu theo: có phải VIP? đơn ≥ 500k? có mã giảm giá? (ra 20% / 15% / 10% / 0%)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="star"><span class="ic-star" title="Hay ra đề">★</span> <strong>Thiết kế CSDL từ DFD (3 bước):</strong></p>
+<ol>
+<li>Nhìn các <strong>data store</strong> trong DFD → tìm <strong>thực thể</strong> và <strong>thuộc tính</strong>. Ví dụ store "Phiếu mượn" → thực thể PHIẾU_MƯỢN (mã phiếu, ngày mượn…).</li>
+<li>Vẽ <strong>ERD</strong> (Entity Relationship Diagram): các mối quan hệ, <strong>bản số</strong> (1–n, n–n), ràng buộc.</li>
+<li>Chuyển sang <strong>lược đồ quan hệ</strong>: bảng, <strong>khoá chính</strong>, <strong>khoá ngoại</strong>, chuẩn hoá.</li>
+</ol>
+
+<div class="lesson-foot"><a class="btn primary" href="trac-nghiem.html#L6">Làm trắc nghiệm Bài 7 →</a></div></section><section class="lesson" id="phu-luc"><h2>Phụ lục: chủ đề có trong đề cương nhưng chưa có slide</h2>
+<p>Phần này viết theo giáo trình O'Brien, chỉ để bạn khỏi bất ngờ:</p>
+<ul>
+<li><strong>SDLC</strong> (System Development Life Cycle – vòng đời phát triển hệ thống): Khảo sát → Phân tích → Thiết kế → Triển khai → Bảo trì.</li>
+<li><strong>Zachman Framework</strong>: một bảng để phân loại kiến trúc doanh nghiệp. Các cột trả lời What, How, Where, Who, When, Why; các hàng là góc nhìn của từng vai trò.</li>
+<li><strong>E-commerce:</strong> B2C (Shopee bán cho bạn), B2B (doanh nghiệp bán cho doanh nghiệp), C2C (Chợ Tốt).</li>
+<li><strong>Đạo đức nghề nghiệp:</strong> quyền riêng tư, bảo mật, sở hữu trí tuệ, trách nhiệm.</li>
+</ul>
+
+</section><section class="lesson" id="on-nhanh"><h2>20 câu "nhớ là ăn điểm" (đọc lại trước giờ thi)</h2>
+<ol>
+<li>Hệ thống có Input – Processing – Output. Cybernetic thêm <strong>Feedback + Control</strong> (như máy lạnh tự chỉnh nhiệt).</li>
+<li>IS có 5 nguồn lực: People, Hardware, Software (gồm <strong>procedures</strong>), Data, Network.</li>
+<li>Hỗ trợ tác nghiệp: TPS, PCS, ECS. Hỗ trợ quản lý: MIS, DSS, EIS.</li>
+<li><strong>Batch</strong> = gom rồi xử lý sau (séc ban đêm). <strong>Online</strong> = xử lý ngay (ATM).</li>
+<li><strong>Efficiency</strong> = làm đúng cách (tiết kiệm). <strong>Effectiveness</strong> = làm đúng việc (đạt mục tiêu).</li>
+<li>CRM = khách hàng. ERP = nội bộ. SCM = <strong>liên doanh nghiệp</strong>. ECS = Communicate, Coordinate, Collaborate.</li>
+<li><strong>Cross-sell</strong> = mua kèm (thêm khoai tây chiên). <strong>Up-sell</strong> = mua bản xịn hơn (lên size L).</li>
+<li>DSS phục vụ quyết định <strong>bán cấu trúc</strong>; tương tác, ad hoc, dùng mô hình. MIS = báo cáo <strong>cố định, định sẵn</strong>.</li>
+<li>Time – Content – Form; "<strong>Currency</strong>" = độ mới, thuộc chiều <strong>Time</strong>.</li>
+<li>5 loại DSS: Communication (Teams), Data (Power BI), Document (SharePoint), Knowledge (Watson), Model (Excel).</li>
+<li><strong>What-if</strong> = đổi đầu vào xem kết quả. <strong>Goal Seek</strong> = có mục tiêu, tìm đầu vào.</li>
+<li><strong>Explicit</strong> = viết ra được. <strong>Tacit</strong> = nằm trong đầu, khó viết ra.</li>
+<li>Expert system = knowledge base (facts + heuristics) + inference engine; lĩnh vực hẹp; <strong>không tự học</strong>.</li>
+<li>BI = data-driven DSS. 4 thành phần: <strong>DW, Analytics, BPM, UI</strong>.</li>
+<li>DW theo Inmon: <strong>Subject-oriented, Integrated, Time-variant, Nonvolatile</strong>. Operational và decision support data khác nhau ở <strong>time span, granularity, dimensionality</strong>.</li>
+<li>Single version of the truth nhờ <strong>metadata</strong>. Giữ lịch sử thuộc tính nhờ <strong>SCD</strong>. Gộp nhiều nguồn nhờ <strong>ETL</strong>. Đào sâu nhờ <strong>drill-down</strong>.</li>
+<li><strong>Search = pull</strong> (biết mình muốn gì). <strong>Recommendation = push</strong> (chưa biết).</li>
+<li><strong>Content-based</strong>: "giống món bạn thích"; không bị item cold-start nhưng kém đa dạng. <strong>CF</strong>: "người giống bạn thích gì"; bị sparsity, cold-start.</li>
+<li>Đánh giá RS: offline (precision, recall, <strong>NDCG</strong> coi trọng vị trí) và online (<strong>A/B testing</strong>). Popularity bias dẫn tới filter bubble.</li>
+<li>DFD: process đặt bằng <strong>động từ + bổ ngữ</strong>; flow, store, entity đặt bằng <strong>danh từ</strong>. Top-down bắt đầu từ <strong>context diagram</strong>. <strong>Cohesion cao, coupling lỏng</strong>.</li>
+</ol></section>
+  </main>
+</div>
+<button id="totop" title="Lên đầu trang">↑</button>
+<script>
+// --- Tooltip cho từ viết tắt, lấy từ bảng viết tắt ---
+(function(){
+  const sec=document.getElementById('viet-tat'); if(!sec) return;
+  const map={};
+  sec.querySelectorAll('tbody tr').forEach(tr=>{
+    const td=tr.querySelectorAll('td'); if(td.length<3) return;
+    const full=td[1].textContent.trim()+' – '+td[2].textContent.trim();
+    td[0].textContent.split('/').map(s=>s.trim()).filter(Boolean).forEach(k=>map[k]=full);
+  });
+  const keys=Object.keys(map).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const re=new RegExp('(^|[^A-Za-zÀ-ỹ0-9])('+keys.join('|')+')(?![A-Za-zÀ-ỹ0-9])','g');
+  document.querySelectorAll('.lesson:not(#viet-tat)').forEach(root=>{
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('h2,h3,abbr,a')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(n=>{
+      const t=n.nodeValue; re.lastIndex=0; if(!re.test(t)) return; re.lastIndex=0;
+      const span=document.createElement('span');
+      span.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,(m,p,k)=>p+'<abbr class="g" title="'+map[k].replace(/"/g,'&quot;')+'">'+k+'</abbr>');
+      n.replaceWith(...span.childNodes);
+    });
+  });
+})();
+// --- Mục lục: tô sáng mục đang đọc + thanh tiến độ ---
+const links=[...document.querySelectorAll('#toc a')];
+const targets=links.map(a=>document.getElementById(a.dataset.id)).filter(Boolean);
+function onScroll(){
+  const y=window.scrollY+130; let cur=null;
+  targets.forEach(t=>{ if(t.getBoundingClientRect().top+window.scrollY<=y) cur=t.id; });
+  links.forEach(a=>a.classList.toggle('active',a.dataset.id===cur));
+  const curA=links.find(a=>a.dataset.id===cur); const sec=curA?(curA.dataset.p||curA.dataset.id):null;
+  links.forEach(a=>{ if(a.classList.contains('t3')) a.classList.toggle('show',a.dataset.p===sec); });
+  const mb=sec&&sec.match(/^bai-(\d+)$/);
+  document.getElementById('toQuiz').href='trac-nghiem.html'+(mb?'#L'+(mb[1]-1):'');
+  const act=document.querySelector('#toc a.active');
+  const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=p+'%';
+  document.getElementById('totop').style.display=h.scrollTop>600?'block':'none';
+}
+window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('load',()=>setTimeout(onScroll,50)); window.addEventListener('hashchange',()=>setTimeout(onScroll,50)); onScroll();
+document.getElementById('totop').onclick=()=>window.scrollTo({top:0});
+// --- Tìm kiếm ---
+let marks=[];
+document.getElementById('search').addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  marks.forEach(m=>m.replaceWith(document.createTextNode(m.textContent))); marks=[];
+  const q=e.target.value.trim().toLowerCase(); if(q.length<2) return;
+  const walker=document.createTreeWalker(document.getElementById('content'),NodeFilter.SHOW_TEXT);
+  const hits=[];while(walker.nextNode()){const n=walker.currentNode;const i=n.nodeValue.toLowerCase().indexOf(q);if(i>=0)hits.push([n,i]);}
+  hits.forEach(([n,i])=>{const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+q.length);const m=document.createElement('mark');r.surroundContents(m);marks.push(m);});
+  if(marks.length){marks[0].scrollIntoView({block:'center'});}
+  e.target.title=marks.length+' kết quả';
+});
+</script>
+</body>
+</html>
